@@ -35,7 +35,7 @@
         "@angular/language-service": "22.3.0",
         "@commitlint/cli": "20.5.3",
         "@commitlint/config-conventional": "20.5.3",
-        "@commitlint/config-nx-scopes": "21.2.3",
+        "@commitlint/config-nx-scopes": "21.3.0",
         "@eslint/js": "10.0.1",
         "@ngneat/spectator": "22.1.0",
         "@nx/devkit": "24.1.0",
@@ -246,7 +246,7 @@
 
     "@commitlint/config-conventional": ["@commitlint/config-conventional@20.5.3", "", { "dependencies": { "@commitlint/types": "^20.5.0", "conventional-changelog-conventionalcommits": "^9.2.0" } }, "sha512-j34Qqeaa152chJgz2ysyk0BCpHenJn1lV0Rx0VXf8k3ccQcED+48EZrzMvo9jLmJUyBrrBwvu89I+2er4gW7QQ=="],
 
-    "@commitlint/config-nx-scopes": ["@commitlint/config-nx-scopes@21.2.3", "", { "dependencies": { "@commitlint/types": "^21.2.3" }, "peerDependencies": { "nx": ">=14.0.0" }, "optionalPeers": ["nx"] }, "sha512-rRZ1AplgWaFcEd0oaIi5tHC4Ogx911u5ZFc0CHdYV6XB8iagILG+6imqRfbgKzTh/uNGIznxkdm38gY95K9iGA=="],
+    "@commitlint/config-nx-scopes": ["@commitlint/config-nx-scopes@21.3.0", "", { "dependencies": { "@commitlint/types": "^21.3.0" }, "peerDependencies": { "nx": ">=14.0.0" }, "optionalPeers": ["nx"] }, "sha512-NEdnNCnNqaAjIv8h0S1Wh6kBGgDgiLf6N5jB+xTOGt3z9xG/78FtNojQjyvMjAwX3uNztuL6VTLuiM8fIBhw+Q=="],
 
     "@commitlint/config-validator": ["@commitlint/config-validator@20.5.0", "", { "dependencies": { "@commitlint/types": "^20.5.0", "ajv": "^8.11.0" } }, "sha512-T/Uh6iJUzyx7j35GmHWdIiGRQB+ouZDk0pwAaYq4SXgB54KZhFdJ0vYmxiW6AMYICTIWuyMxDBl1jK74oFp/Gw=="],
 
@@ -2550,7 +2550,7 @@
 
     "@commitlint/cli/yargs": ["yargs@17.7.2", "", { "dependencies": { "cliui": "^8.0.1", "escalade": "^3.1.1", "get-caller-file": "^2.0.5", "require-directory": "^2.1.1", "string-width": "^4.2.3", "y18n": "^5.0.5", "yargs-parser": "^21.1.1" } }, "sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w=="],
 
-    "@commitlint/config-nx-scopes/@commitlint/types": ["@commitlint/types@21.2.3", "", { "dependencies": { "conventional-commits-parser": "^7.0.0", "picocolors": "^1.1.1" } }, "sha512-sGEA473TlCvhCGNoTBY9OXZVWdscIXdGt0dm8EpB+2MRfmt8LNh/X56P/T3nCtEB+eH5qGEa3odphSAoUxSfSQ=="],
+    "@commitlint/config-nx-scopes/@commitlint/types": ["@commitlint/types@21.3.0", "", { "dependencies": { "conventional-commits-parser": "^7.0.0", "picocolors": "^1.1.1" } }, "sha512-3tg5Ea8vNvA1a1oBoyTcRXNJwVWZec9LBxud8XYmljNeYtya2ZToaGUyFlAfctiHIHDmf1Ijq5F8zXmnEY9r2w=="],
 
     "@cypress/request/tough-cookie": ["tough-cookie@5.1.2", "", { "dependencies": { "tldts": "^6.1.32" } }, "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A=="],
 
