@@ -1,6 +1,6 @@
 # @dasch-ng/seo
 
-SEO and server-side rendering helpers: JSON-LD, sitemaps, `robots.txt`, request origin with host validation, security headers, and Angular services that keep the document head in line with the active route.
+SEO and server-side rendering helpers: JSON-LD, sitemaps, `robots.txt`, agent discovery files (`llms.txt`, API catalog, ARD manifest, AI catalog, agent skills, MCP server card, TDM reservation), request origin with host validation, security headers, and Angular services that keep the document head in line with the active route.
 
 ## Installation
 
@@ -25,6 +25,41 @@ const xml = buildSitemap([{ loc: 'https://example.com/', alternates: [{ hreflang
 
 const headers = buildSecurityHeaders({ extraSources: { 'img-src': ['https://cdn.example.com'] }, reportOnly: true });
 ```
+
+## Agent discovery
+
+Builders for the files AI agents look for. All of them are pure functions that validate their input. Most formats are drafts, see the JSDoc links.
+
+```typescript
+import { aiCrawlerRules, buildApiCatalog, buildLlmsTxt, buildRobotsTxt, buildTdmRep } from '@dasch-ng/seo';
+
+const llms = buildLlmsTxt({
+  origin: 'https://example.com',
+  title: 'Example',
+  summary: 'Widgets.',
+  sections: [{ title: 'Docs', links: [{ title: 'Start', url: '/docs/start.md' }] }],
+});
+const catalog = buildApiCatalog({ origin: 'https://example.com', apis: [{ href: '/api/v1', serviceDesc: '/api/v1/openapi.json' }] });
+const tdm = buildTdmRep([{ location: '/', reserved: true }]);
+const robots = buildRobotsTxt({ rules: [{ userAgent: '*', allow: ['/'] }, ...aiCrawlerRules({ training: 'disallow', search: 'allow' })] });
+```
+
+Also: `buildLinkHeader`, `buildArdManifest`, `buildAiCatalog`, `buildAgentSkillsIndex` with `sha256Digest`, `buildMcpServerCard`. See the documentation for all of them.
+
+## Meta text and schema.org
+
+```typescript
+import { jsonLdGraph, organization, pageTitle, serializeJsonLd, toMetaDescription, webSite } from '@dasch-ng/seo';
+
+pageTitle('Pricing', 'Example'); // 'Pricing | Example' (title alone if over 60 characters)
+toMetaDescription(text); // up to 160 characters, cut at a word, or null for empty text
+
+const json = serializeJsonLd(
+  jsonLdGraph(organization({ name: 'Example', url: 'https://example.com' }), webSite({ name: 'Example', url: 'https://example.com' })),
+);
+```
+
+Also: `webPage`, `breadcrumbList`, `faqPage`, `article`, `videoObject`, `offer`.
 
 ## Angular usage
 

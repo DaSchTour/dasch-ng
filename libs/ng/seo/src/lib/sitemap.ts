@@ -38,9 +38,26 @@ export interface SitemapIndexEntry {
   lastmod?: string | Date;
 }
 
+/**
+ * Your wishes for what automated systems may do with your content, as in Cloudflare's Content Signals Policy
+ * ([contentsignals.org](https://contentsignals.org), [Cloudflare docs](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)).
+ * It is a proposal from one vendor, not a standard. `true` is `yes`, `false` is `no`, a missing key says nothing
+ * (no preference). Cloudflare's current docs also show a `use=` value that is not modelled here.
+ */
+export interface ContentSignal {
+  /** Build a search index and show links and short excerpts (not AI summaries). */
+  search?: boolean;
+  /** Use content as input for AI answers (retrieval, grounding). */
+  aiInput?: boolean;
+  /** Train or fine-tune AI models. */
+  aiTrain?: boolean;
+}
+
 /** A group of `robots.txt` rules for one user agent. */
 export interface RobotsRule {
   userAgent: string;
+  /** Adds a `Content-Signal` line to the group. */
+  contentSignal?: ContentSignal;
   allow?: string[];
   disallow?: string[];
 }
@@ -162,15 +179,31 @@ function line(name: string, value: string): string {
   return `${name}: ${value}`;
 }
 
+function contentSignalLine(signal: ContentSignal | undefined): string[] {
+  const parts = (
+    [
+      ['search', signal?.search],
+      ['ai-input', signal?.aiInput],
+      ['ai-train', signal?.aiTrain],
+    ] as const
+  ).flatMap(([name, value]) => (value === undefined ? [] : [`${name}=${value ? 'yes' : 'no'}`]));
+  return parts.length ? [`Content-Signal: ${parts.join(', ')}`] : [];
+}
+
 /**
- * Builds a `robots.txt` body.
+ * Builds a `robots.txt` body. A rule can carry a `contentSignal`, written as a `Content-Signal` line.
  *
  * @throws Error when any value contains a line break (it would inject extra directives).
  */
 export function buildRobotsTxt(options: RobotsTxtOptions = {}): string {
   const rules = options.rules ?? [{ userAgent: '*', allow: ['/'] }];
   const groups = rules.map((r) =>
-    [line('User-agent', r.userAgent), ...(r.allow ?? []).map((p) => line('Allow', p)), ...(r.disallow ?? []).map((p) => line('Disallow', p))].join('\n'),
+    [
+      line('User-agent', r.userAgent),
+      ...contentSignalLine(r.contentSignal),
+      ...(r.allow ?? []).map((p) => line('Allow', p)),
+      ...(r.disallow ?? []).map((p) => line('Disallow', p)),
+    ].join('\n'),
   );
   const sitemaps = (options.sitemaps ?? []).map((s) => {
     url(s, 'sitemap');
