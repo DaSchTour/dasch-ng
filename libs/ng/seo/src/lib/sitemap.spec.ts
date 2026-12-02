@@ -96,6 +96,14 @@ describe('buildRobotsTxt', () => {
     ).toBe('User-agent: *\nDisallow: /admin\n\nUser-agent: Bot\nAllow: /x\n\nSitemap: https://example.com/sitemap.xml\n');
   });
 
+  it('writes a Content-Signal line after the user agent', () => {
+    expect(buildRobotsTxt({ rules: [{ userAgent: '*', contentSignal: { search: true, aiInput: false, aiTrain: false }, allow: ['/'] }] })).toBe(
+      'User-agent: *\nContent-Signal: search=yes, ai-input=no, ai-train=no\nAllow: /\n',
+    );
+    expect(buildRobotsTxt({ rules: [{ userAgent: '*', contentSignal: { aiTrain: false } }] })).toBe('User-agent: *\nContent-Signal: ai-train=no\n');
+    expect(buildRobotsTxt({ rules: [{ userAgent: '*', contentSignal: {} }] })).toBe('User-agent: *\n');
+  });
+
   it('rejects line breaks that would inject directives', () => {
     expect(() => buildRobotsTxt({ rules: [{ userAgent: '*', disallow: ['/a\nAllow: /'] }] })).toThrow();
     expect(() => buildRobotsTxt({ rules: [{ userAgent: '*\r\nDisallow: /' }] })).toThrow();
