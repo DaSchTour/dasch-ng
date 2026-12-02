@@ -65,15 +65,25 @@ export class KeyboardShortcuts {
   }
 
   private readonly onKeydown = (event: KeyboardEvent) => {
-    const inInput = event.target instanceof Element && event.target.closest(EDITABLE) !== null;
+    // IME composition (keyCode 229) and autofill events without a key must never trigger shortcuts.
+    if (event.isComposing || event.keyCode === 229 || typeof event.key !== 'string') {
+      return;
+    }
+    // composedPath()[0] sees through shadow DOM, where event.target is retargeted to the host.
+    const origin = event.composedPath()[0] ?? event.target;
+    const inInput = origin instanceof Element && origin.closest(EDITABLE) !== null;
     const mac = platform() === 'mac';
+    // AltGr is reported as Ctrl+Alt on Windows and Linux, but it only types a character.
+    const altGr = !mac && event.getModifierState?.('AltGraph') === true;
+    const ctrl = event.ctrlKey && !altGr;
+    const alt = event.altKey && !altGr;
     const matches = this.entries().filter(
       (entry) =>
         (entry.allowInInputs || !inInput) &&
-        matchesKey(event, entry.key) &&
+        matchesKey(event, entry.key, alt) &&
         event.shiftKey === !!entry.shift &&
-        event.altKey === !!entry.alt &&
-        (mac ? event.metaKey === !!entry.meta && !event.ctrlKey : event.ctrlKey === !!entry.meta && !event.metaKey),
+        alt === !!entry.alt &&
+        (mac ? event.metaKey === !!entry.meta && !ctrl : ctrl === !!entry.meta && !event.metaKey),
     );
     if (matches.length > 0) {
       event.preventDefault();
@@ -83,12 +93,12 @@ export class KeyboardShortcuts {
 }
 
 /** With Alt held, macOS reports special characters in `event.key`, so letters and digits also match `event.code`. */
-function matchesKey(event: KeyboardEvent, key: string): boolean {
+function matchesKey(event: KeyboardEvent, key: string, alt: boolean): boolean {
   const wanted = key.toLowerCase();
   if (event.key.toLowerCase() === wanted) {
     return true;
   }
-  if (!event.altKey || !/^[a-z0-9]$/.test(wanted)) {
+  if (!alt || !/^[a-z0-9]$/.test(wanted)) {
     return false;
   }
   return event.code === (/\d/.test(wanted) ? `Digit${wanted}` : `Key${wanted.toUpperCase()}`);

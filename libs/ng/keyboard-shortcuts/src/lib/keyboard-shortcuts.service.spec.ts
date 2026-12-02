@@ -125,6 +125,32 @@ describe('KeyboardShortcuts', () => {
     });
   });
 
+  it('ignores IME composition and events without a key', () => {
+    const action = vi.fn();
+    service.register({ key: 'k', action });
+    press({ key: 'k', isComposing: true });
+    press({ key: 'Process', keyCode: 229 });
+    expect(() => press({})).not.toThrow();
+    expect(action).not.toHaveBeenCalled();
+  });
+
+  it('treats AltGr as no modifier', () => {
+    const action = vi.fn();
+    service.register({ key: '@', action });
+    press({ key: '@', ctrlKey: true, altKey: true, modifierAltGraph: true });
+    expect(action).toHaveBeenCalledOnce();
+  });
+
+  it('detects editable elements inside shadow DOM', () => {
+    const action = vi.fn();
+    service.register({ key: 'k', action });
+    const host = document.body.appendChild(document.createElement('div'));
+    const input = host.attachShadow({ mode: 'open' }).appendChild(document.createElement('input'));
+    press({ key: 'k', composed: true }, input);
+    host.remove();
+    expect(action).not.toHaveBeenCalled();
+  });
+
   it('lists registered shortcuts and updates on unregister', () => {
     const unregister = service.register({ key: 'k', meta: true, label: 'Search', action: vi.fn() });
     expect(service.shortcuts().map((s) => s.label)).toEqual(['Search']);
