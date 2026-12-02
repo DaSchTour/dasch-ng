@@ -80,7 +80,7 @@ The browser only reports when visibility changes. A sentinel at the end of a lis
 **Use case:** observe an element programmatically.
 
 ```typescript
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IntersectionObserverService } from '@dasch-ng/intersection-observer';
 
@@ -90,12 +90,13 @@ import { IntersectionObserverService } from '@dasch-ng/intersection-observer';
 })
 export class BannerComponent {
   private intersectionObserver = inject(IntersectionObserverService);
+  private destroyRef = inject(DestroyRef);
   banner = viewChild.required<ElementRef<HTMLElement>>('banner');
 
   ngAfterViewInit() {
     this.intersectionObserver
       .observe(this.banner().nativeElement, { threshold: 0.5 })
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((entry) => console.log(entry.isIntersecting));
   }
 }
