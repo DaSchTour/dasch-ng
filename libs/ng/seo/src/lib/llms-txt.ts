@@ -62,7 +62,10 @@ export function buildLlmsTxt(options: LlmsTxtOptions): string {
     // eslint-disable-next-line no-control-regex
     if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(detail)) throw new TypeError('details must not contain control characters');
     const text = detail.replace(/\r\n?/g, '\n').trim();
-    if (/^#{1,2}(\s|$)/m.test(text)) throw new TypeError('details must not contain # or ## headings (reserved by llms.txt)');
+    // Up to 3 leading spaces still make an ATX heading, and an underline of = or - makes a setext heading.
+    if (/^ {0,3}#{1,2}(\s|$)/m.test(text) || /^ {0,3}(=+|-+)[ \t]*$/m.test(text.replace(/^[^\n]*\n?/, ''))) {
+      throw new TypeError('details must not contain # or ## headings (reserved by llms.txt)');
+    }
     if (text) blocks.push(text);
   }
   for (const section of options.sections ?? []) {

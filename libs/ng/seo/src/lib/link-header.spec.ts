@@ -41,6 +41,8 @@ describe('buildLinkHeader', () => {
     ['space in href', { href: '/a b', rel: 'help' }],
     ['relative href', { href: 'a/b', rel: 'help' }],
     ['protocol-relative href', { href: '//evil.test/a', rel: 'help' }],
+    ['backslash href (read as //host)', { href: '/\\evil.test/a', rel: 'help' }],
+    ['lone surrogate in title', { href: '/a', rel: 'help', title: 'a\uD800' }],
     ['javascript href', { href: 'javascript:alert(1)', rel: 'help' }],
     ['rel with parameter injection', { href: '/a', rel: 'help"; x="y' }],
     ['rel with comma', { href: '/a', rel: 'help, <https://evil.test>; rel="x' }],

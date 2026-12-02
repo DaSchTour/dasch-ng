@@ -52,7 +52,7 @@ export function originOf(value: string, what = 'origin'): string {
 
 /** An absolute http(s) URL or a path starting with a single `/`. Paths are resolved against `origin`. */
 export function resolveUrl(origin: string, value: string, what: string): string {
-  if (typeof value === 'string' && /^\/(?!\/)/.test(value)) {
+  if (typeof value === 'string' && /^\/(?![/\\])/.test(value)) {
     return parse(origin + value, what).href;
   }
   return httpUrl(value, what);
@@ -60,7 +60,7 @@ export function resolveUrl(origin: string, value: string, what: string): string 
 
 /** Absolute http(s) URL, or a path starting with a single `/`, left as written (no origin needed). */
 export function urlOrPath(value: string, what: string): string {
-  if (typeof value === 'string' && /^\/(?!\/)/.test(value)) {
+  if (typeof value === 'string' && /^\/(?![/\\])/.test(value)) {
     return parse('https://placeholder.invalid' + value, what).href.slice('https://placeholder.invalid'.length);
   }
   return httpUrl(value, what);
