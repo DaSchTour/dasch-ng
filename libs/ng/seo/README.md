@@ -74,6 +74,27 @@ bootstrapApplication(App, {
 inject(JsonLd).set('organization', { '@context': 'https://schema.org', '@type': 'Organization', name: 'Acme' });
 ```
 
+Not-found pages get `noindex, follow` and no canonical, `hreflang` or `og:url`. Wildcard routes (`path: '**'`, also the AnalogJS catch-all page) are detected automatically, other routes opt in with `data: { seo: { notFound: true } }`. Plain `noindex` keeps the canonical.
+
+## Nitro, h3 and AnalogJS
+
+```typescript
+// src/server/routes/sitemap.xml.ts
+import { sitemapHandler } from '@dasch-ng/seo/h3';
+export default sitemapHandler({ siteUrl: 'https://example.com' }, ({ origin }) => [{ loc: `${origin}/` }]);
+
+// src/server/plugins/markdown.ts: Markdown for `Accept: text/markdown`, with a converter of your choice
+import { defineNitroPlugin } from 'nitropack/runtime';
+import { markdownNegotiation } from '@dasch-ng/seo/h3';
+export default defineNitroPlugin(markdownNegotiation({ convert: (html) => turndown.turndown(html), origin: 'https://example.com' }));
+
+// src/app/pages/about.page.ts
+import { pageMeta } from '@dasch-ng/seo/analog';
+export const routeMeta = { title: 'About', meta: pageMeta({ title: 'About', description: 'About us' }) };
+```
+
+`@dasch-ng/seo/h3` needs `h3` v1, `@dasch-ng/seo/analog` needs `@analogjs/router`. Both are optional peers. Also included: `decideLocaleRedirect` for locale redirects and `htmlToMarkdownDocument`. See the guide for handlers, middleware and a full AnalogJS example.
+
 ## Documentation
 
 Full guide and API reference: [dasch.ng/libraries/seo](https://dasch.ng/libraries/seo)

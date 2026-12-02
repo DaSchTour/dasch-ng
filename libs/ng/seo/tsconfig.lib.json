@@ -8,8 +8,8 @@
     "types": [],
     "moduleResolution": "bundler"
   },
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "angular/src/**/*.spec.ts"],
-  "include": ["src/**/*.ts", "angular/src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "angular/src/**/*.spec.ts", "h3/src/**/*.spec.ts", "analog/src/**/*.spec.ts"],
+  "include": ["src/**/*.ts", "angular/src/**/*.ts", "h3/src/**/*.ts", "analog/src/**/*.ts"],
   "angularCompilerOptions": {
     "extendedDiagnostics": {
       "checks": {

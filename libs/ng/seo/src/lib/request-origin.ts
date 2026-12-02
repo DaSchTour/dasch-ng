@@ -1,3 +1,5 @@
+import { originOf } from './validate';
+
 /** Request headers as a plain object (Node) or a `Headers`-like object with `get` (Fetch API). */
 export type RequestHeaders = Record<string, string | string[] | undefined> | { get(name: string): string | null };
 
@@ -43,4 +45,14 @@ export function requestOrigin(headers: RequestHeaders, options: RequestOriginOpt
   const proto = (header(headers, 'x-forwarded-proto')?.split(',')[0].trim().toLowerCase() || 'https').trim();
   if (proto !== 'http' && proto !== 'https') return null;
   return `${proto}://${host}`;
+}
+
+/**
+ * Checks a configured site URL and returns it as an origin without trailing slash:
+ * `normalizeOrigin('https://example.com/')` is `'https://example.com'`.
+ *
+ * @throws TypeError unless the value is an http(s) origin: no path, query, fragment or credentials.
+ */
+export function normalizeOrigin(value: string, what = 'origin'): string {
+  return originOf(value, what);
 }

@@ -15,3 +15,5 @@ export * from './lib/mcp-server-card';
 export * from './lib/meta-text';
 export * from './lib/schema-org';
 export * from './lib/tdm-rep';
+export * from './lib/locale-redirect';
+export * from './lib/site-cache';
