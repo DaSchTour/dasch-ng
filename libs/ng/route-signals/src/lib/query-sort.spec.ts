@@ -9,6 +9,8 @@ class ListComponent {
   readonly sort = querySort({ default: { property: 'name', direction: 'asc' }, resetParams: ['page'] });
 }
 
+let release: () => void = () => undefined;
+
 const wait = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function setup(url: string) {
@@ -16,6 +18,11 @@ async function setup(url: string) {
     providers: [
       provideRouter([
         { path: 'list', component: ListComponent },
+        {
+          path: 'slow',
+          component: ListComponent,
+          canActivate: [() => new Promise<boolean>((resolve) => (release = () => resolve(true)))],
+        },
         {
           path: 'guarded',
           component: ListComponent,
@@ -39,6 +46,16 @@ describe('querySort', () => {
     const { component } = await setup('/list');
 
     expect(component.sort()).toEqual({ property: 'name', direction: 'asc' });
+  });
+
+  it('does not write the default to the URL or drop reset params on creation', async () => {
+    const { router } = await setup('/list?page=3');
+    const navigate = vi.spyOn(router, 'navigate');
+
+    await wait();
+
+    expect(navigate).not.toHaveBeenCalled();
+    expect(router.url).toBe('/list?page=3');
   });
 
   it('seeds from the URL without navigating', async () => {
@@ -91,6 +108,49 @@ describe('querySort', () => {
 
     expect(component.sort()).toEqual({ property: 'name', direction: 'asc' });
     expect(router.url).toBe('/list?sort=name&dir=asc');
+  });
+
+  it('does not navigate when the URL already holds the sort', async () => {
+    const { component, router } = await setup('/list?sort=size&dir=desc');
+    const navigate = vi.spyOn(router, 'navigate');
+
+    component.sort.set({ property: 'size', direction: 'desc' });
+    TestBed.tick();
+    await wait();
+
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('drops a change that happens while another navigation is in flight', async () => {
+    const { component, router } = await setup('/list');
+    const navigate = vi.spyOn(router, 'navigate');
+
+    component.sort.set({ property: 'size', direction: 'desc' });
+    TestBed.tick();
+    const pending = router.navigateByUrl('/slow');
+    await wait();
+    release();
+    await pending;
+
+    expect(navigate).not.toHaveBeenCalled();
+    expect(router.url).toBe('/slow');
+  });
+
+  it('uses custom param names and has no sort without a default', async () => {
+    @Component({ selector: 'test-custom', template: '' })
+    class CustomComponent {
+      readonly sort = querySort({ property: 's', direction: 'd' });
+    }
+    TestBed.configureTestingModule({ providers: [provideRouter([{ path: 'c', component: CustomComponent }])] });
+    const harness = await RouterTestingHarness.create('/c');
+    const { sort } = harness.routeDebugElement?.componentInstance as CustomComponent;
+
+    expect(sort()).toBeNull();
+    sort.toggle('x');
+    TestBed.tick();
+    await wait();
+
+    expect(TestBed.inject(Router).url).toBe('/c?s=x&d=asc');
   });
 
   it('removes both params when set to null', async () => {
