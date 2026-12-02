@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { SEO_ORIGIN, SeoHeadSync, SeoRouteData, provideSeoHead } from './seo-head';
+import { SEO_ORIGIN, SeoHeadSync, SeoRouteData, provideSeoHead } from '../index';
 
 @Component({ selector: 'lib-test-page', template: '' })
 class PageComponent {}
@@ -130,5 +130,51 @@ describe('SeoHeadSync', () => {
     TestBed.inject(SeoHeadSync).sync();
     expect(harness.routeNativeElement).toBeTruthy();
     expect(TestBed.inject(DOCUMENT).head.querySelector('meta[name="robots"]')).not.toBeNull();
+  });
+
+  describe('noindexFilteredPages', () => {
+    async function filtered(options = {}) {
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: SEO_ORIGIN, useValue: 'https://example.com' },
+          provideRouter([route('list'), route('hidden', { noindex: true })]),
+          provideSeoHead({ noindexFilteredPages: options }),
+        ],
+      });
+      const doc = TestBed.inject(DOCUMENT);
+      const harness = await RouterTestingHarness.create();
+      const robots = async (url: string) => {
+        await harness.navigateByUrl(url);
+        return doc.head.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null;
+      };
+      return robots;
+    }
+
+    it('is off by default', async () => {
+      TestBed.configureTestingModule({
+        providers: [{ provide: SEO_ORIGIN, useValue: 'https://example.com' }, provideRouter([route('list')]), provideSeoHead()],
+      });
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl('/list?q=a&page=3');
+      expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+    });
+
+    it('sets noindex, follow for unknown parameters and pages above 1', async () => {
+      const robots = await filtered({ allowedParams: ['lang'] });
+      expect(await robots('/list')).toBeNull();
+      expect(await robots('/list?lang=de')).toBeNull();
+      expect(await robots('/list?page=1')).toBeNull();
+      expect(await robots('/list?q=shoes')).toBe('noindex, follow');
+      expect(await robots('/list?page=2')).toBe('noindex, follow');
+      expect(await robots('/list?page=2&page=3')).toBe('noindex, follow');
+      expect(await robots('/list?lang=de')).toBeNull();
+    });
+
+    it('supports another pagination parameter and keeps route data noindex plain', async () => {
+      const robots = await filtered({ pageParam: 'p' });
+      expect(await robots('/list?p=2')).toBe('noindex, follow');
+      expect(await robots('/list?page=2')).toBe('noindex, follow');
+      expect(await robots('/hidden?q=a')).toBe('noindex');
+    });
   });
 });

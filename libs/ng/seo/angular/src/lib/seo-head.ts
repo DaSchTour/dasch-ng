@@ -33,6 +33,26 @@ export interface SeoRouteData {
  */
 export const SEO_ORIGIN = new InjectionToken<string | null>('SEO_ORIGIN', { providedIn: 'root', factory: () => null });
 
+/** Rule that keeps search and filter states out of the index, see {@link SeoHeadOptions.noindexFilteredPages}. */
+export interface NoindexFilteredPagesOptions {
+  /** Query parameters that do not make a page a filter state (the pagination parameter is always allowed). Default none. */
+  allowedParams?: readonly string[];
+  /** Name of the pagination parameter. A value above 1 makes the page `noindex`. Default `page`. */
+  pageParam?: string;
+}
+
+export interface SeoHeadOptions {
+  /**
+   * Off by default. When set, a page gets `<meta name="robots" content="noindex, follow">` if its URL has a query
+   * parameter outside `allowedParams`, or the pagination parameter is above 1. Links stay followable, so crawlers
+   * still reach the products or articles behind a filter. `noindex` in route data wins and stays plain `noindex`.
+   */
+  noindexFilteredPages?: NoindexFilteredPagesOptions;
+}
+
+/** Settings from {@link provideSeoHead}. */
+const SEO_HEAD_OPTIONS = new InjectionToken<SeoHeadOptions>('SEO_HEAD_OPTIONS', { providedIn: 'root', factory: () => ({}) });
+
 function isHttpOrigin(origin: string): boolean {
   try {
     const { protocol } = new URL(origin);
@@ -53,11 +73,12 @@ export class SeoHeadSync {
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly origin = inject(SEO_ORIGIN);
+  private readonly options = inject(SEO_HEAD_OPTIONS);
 
   /** Reads the route data of the current router state and updates the head. */
   sync(): void {
     const data = this.routeData();
-    this.setMeta('name', 'robots', data.noindex ? 'noindex' : null);
+    this.setMeta('name', 'robots', data.noindex ? 'noindex' : this.isFilteredPage() ? 'noindex, follow' : null);
     this.setMeta('property', 'og:locale', data.locale ?? null);
 
     if (!this.origin || !isHttpOrigin(this.origin)) return;
@@ -70,6 +91,17 @@ export class SeoHeadSync {
     const xDefault = data.xDefault ? data.alternates?.[data.xDefault] : undefined;
     if (xDefault) alternates.push(['x-default', this.resolve(base, xDefault)]);
     this.setAlternates(alternates.filter((a): a is readonly [string, string] => a[1] !== null));
+  }
+
+  private isFilteredPage(): boolean {
+    const rule = this.options.noindexFilteredPages;
+    if (!rule) return false;
+    const pageParam = rule.pageParam ?? 'page';
+    const params = this.router.parseUrl(this.router.url).queryParams;
+    return Object.entries(params).some(([key, value]) => {
+      if (key !== pageParam) return !rule.allowedParams?.includes(key);
+      return Number([value].flat()[0]) > 1;
+    });
   }
 
   private routeData(): SeoRouteData {
@@ -136,8 +168,9 @@ export class SeoHeadSync {
  * @example
  * bootstrapApplication(App, { providers: [provideRouter(routes), provideSeoHead()] });
  */
-export function provideSeoHead(): EnvironmentProviders {
+export function provideSeoHead(options: SeoHeadOptions = {}): EnvironmentProviders {
   return makeEnvironmentProviders([
+    { provide: SEO_HEAD_OPTIONS, useValue: options },
     provideEnvironmentInitializer(() => {
       const sync = inject(SeoHeadSync);
       const subscription = inject(Router)
