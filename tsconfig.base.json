@@ -17,6 +17,8 @@
     "paths": {
       "@dasch-ng/decorators": ["libs/decorators/src/index.ts"],
       "@dasch-ng/gravatar": ["libs/gravatar/src/index.ts"],
+      "@dasch-ng/keyboard-shortcuts": ["libs/ng/keyboard-shortcuts/src/index.ts"],
+      "@dasch-ng/intersection-observer": ["libs/ng/intersection-observer/src/index.ts"],
       "@dasch-ng/material-right-sheet": ["libs/material/right-sheet/src/index.ts"],
       "@dasch-ng/mutation-observer": ["libs/ng/mutation-observer/src/index.ts"],
       "@dasch-ng/resize-observer": ["libs/ng/resize-observer/src/index.ts"],
@@ -25,10 +27,12 @@
       "@dasch-ng/utils": ["libs/ng/utils/src/index.ts"],
       "@dasch-ng/utils/intl": ["libs/ng/utils/intl/src/index.ts"],
       "@dasch-ng/utils/media": ["libs/ng/utils/media/src/index.ts"],
+      "@dasch-ng/utils/signals": ["libs/ng/utils/signals/src/index.ts"],
       "@dasch-ng/validators": ["libs/validators/src/index.ts"],
       "@dasch-ng/json-viewer": ["libs/ng/json-viewer/src/index.ts"],
       "@dasch-ng/pdf-viewer": ["libs/ng/pdf-viewer/src/index.ts"],
       "@dasch-ng/route-signals": ["libs/ng/route-signals/src/index.ts"],
+      "@dasch-ng/unsaved-changes": ["libs/ng/unsaved-changes/src/index.ts"],
       "@dasch-ng/web-utils": ["libs/web-utils/src/index.ts"],
       "@dasch-ng/postcss-custom-container": ["libs/postcss-custom-container/src/index.ts"]
     },

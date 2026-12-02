@@ -117,11 +117,14 @@ libs/
 ├── material/
 │   └── right-sheet/     # Angular Material right-side sheet component
 ├── ng/
+│   ├── intersection-observer/ # Angular IntersectionObserver wrapper
 │   ├── json-viewer/        # JSON viewer component (Angular)
+│   ├── keyboard-shortcuts/ # App-wide keyboard shortcuts, platform-aware labels (Angular)
 │   ├── mutation-observer/  # Angular MutationObserver wrapper
 │   ├── pdf-viewer/         # PDF viewer component, fork of ng2-pdf-viewer (Angular)
 │   ├── resize-observer/    # Angular ResizeObserver wrapper
 │   ├── route-signals/      # Route state as signals (Angular)
+│   ├── unsaved-changes/    # Leave-page protection: router guard, beforeunload (Angular)
 │   ├── testing/            # Helpers for Vitest-based Angular tests
 │   └── utils/              # Angular utilities (pipes, helpers)
 ├── rxjs/
@@ -177,14 +180,16 @@ Check new code against these rules before choosing a library. Dependencies only 
 
 **3. Angular, one topic each** (may add the Angular package that topic needs)
 
-| Library                                | Scope                                                                                                          | Extra dependencies |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `route-signals`                        | Router state as signals, signals written back to the URL                                                       | `@angular/router`  |
-| `validators`                           | Form validators (`ValidatorFn` plus directive)                                                                 | `@angular/forms`   |
-| `resize-observer`, `mutation-observer` | One browser observer API each, as service plus directive                                                       | —                  |
-| `gravatar`                             | Gravatar URLs, pipe, directive                                                                                 | —                  |
-| `testing`                              | Helpers for Vitest-based Angular tests: snapshot serializer, `flushUI`, jsdom stubs                            | `vitest`           |
-| planned: file handling                 | Download service/directive, file drop and file select, `ControlValueAccessor` for files; builds on `web-utils` | `@angular/forms`   |
+| Library                                                         | Scope                                                                                                          | Extra dependencies                  |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `route-signals`                                                 | Router state as signals, signals written back to the URL                                                       | `@angular/router`                   |
+| `unsaved-changes`                                               | Leave-page protection: `CanDeactivateFn` guard, replaceable confirm, `beforeunload` directive                  | `@angular/router`, `@angular/forms` |
+| `validators`                                                    | Form validators (`ValidatorFn` plus directive)                                                                 | `@angular/forms`                    |
+| `resize-observer`, `mutation-observer`, `intersection-observer` | One browser observer API each, as service plus directive                                                       | —                                   |
+| `gravatar`                                                      | Gravatar URLs, pipe, directive                                                                                 | —                                   |
+| `keyboard-shortcuts`                                            | App-wide shortcut registry (one document listener), platform detection and labels, pipe                        | `@angular/common`                   |
+| `testing`                                                       | Helpers for Vitest-based Angular tests: snapshot serializer, `flushUI`, jsdom stubs                            | `vitest`                            |
+| planned: file handling                                          | Download service/directive, file drop and file select, `ControlValueAccessor` for files; builds on `web-utils` | `@angular/forms`                    |
 
 **4. Angular components** (own UI and styles)
 
@@ -215,7 +220,7 @@ The repository uses Nx Release with independent versioning:
 - Releases are tagged as `{projectName}/{version}`
 - Conventional commits determine version bumps
 - GitHub releases are created automatically
-- Published packages: gravatar, material-right-sheet, ng-utils, rxjs-operators, web-utils, prime-supplements
+- Published packages: gravatar, unsaved-changes, material-right-sheet, ng-utils, rxjs-operators, web-utils, prime-supplements
 
 ### Package Manager
 

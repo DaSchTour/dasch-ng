@@ -60,13 +60,16 @@ npm install @dasch-ng/web-utils
 ### Angular Libraries
 
 - **[Gravatar](/libraries/gravatar)** - Generate Gravatar hashes and URLs
+- **[Intersection Observer](/libraries/intersection-observer)** - Angular wrapper for IntersectionObserver API
 - **[JSON Viewer](/libraries/json-viewer)** - Interactive JSON viewer component for Angular
+- **[Keyboard Shortcuts](/libraries/keyboard-shortcuts)** - App-wide keyboard shortcuts with platform-aware labels
 - **[Material Right Sheet](/libraries/material-right-sheet)** - Right-side sheet component for Angular Material
 - **[Mutation Observer](/libraries/mutation-observer)** - Angular wrapper for MutationObserver API
 - **[NG Utils](/libraries/ng-utils)** - Angular pipes, directives, and helper functions
 - **[Resize Observer](/libraries/resize-observer)** - Angular wrapper for ResizeObserver API
 - **[Route Signals](/libraries/route-signals)** - Angular route state as signals for reactive routing
 - **[Testing](/libraries/testing)** - Helpers for Vitest-based Angular tests
+- **[Unsaved Changes](/libraries/unsaved-changes)** - Warn before leaving a page with unsaved changes
 - **[Validators](/libraries/validators)** - Form validators for Angular applications
 
 ### TypeScript Libraries

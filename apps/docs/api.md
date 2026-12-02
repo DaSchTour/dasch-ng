@@ -18,6 +18,19 @@ Generate Gravatar hashes and URLs for Angular applications.
 
 ---
 
+### [Intersection Observer](api/@dasch-ng/intersection-observer/README)
+
+Angular wrapper for the IntersectionObserver API.
+
+**Main exports:**
+
+- `IntersectionObserverService` - Service for observing element visibility
+- `ObserveIntersectionDirective` - Directive for visibility observation
+
+[View full documentation →](api/@dasch-ng/intersection-observer/README)
+
+---
+
 ### [JSON Viewer](api/@dasch-ng/json-viewer/README)
 
 Interactive JSON viewer component with syntax highlighting and circular reference detection.
@@ -51,6 +64,20 @@ Angular utilities including pipes, directives, and helper functions.
 - Helper functions for Angular applications
 
 [View full documentation →](api/@dasch-ng/utils/README)
+
+---
+
+### [Keyboard Shortcuts](api/@dasch-ng/keyboard-shortcuts/README)
+
+App-wide keyboard shortcuts with platform-aware labels.
+
+**Main exports:**
+
+- `KeyboardShortcuts` - Service to register shortcuts
+- `ShortcutPipe` - Renders a shortcut for the current platform
+- `platform`, `formatShortcut`, `modifierLabels` - Platform helpers
+
+[View full documentation →](api/@dasch-ng/keyboard-shortcuts/README)
 
 ---
 

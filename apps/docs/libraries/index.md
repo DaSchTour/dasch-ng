@@ -21,6 +21,21 @@ Generate Gravatar URLs and integrate Gravatar images into your Angular applicati
 
 ---
 
+### [Intersection Observer](/libraries/intersection-observer)
+
+Angular wrapper for the IntersectionObserver API with RxJS integration.
+
+**Key Features:**
+
+- Directive and service API
+- `isIntersecting()` signal
+- Re-check for infinite-scroll sentinels
+- Safe on the server
+
+**Installation:** `npm install @dasch-ng/intersection-observer`
+
+---
+
 ### [JSON Viewer](/libraries/json-viewer)
 
 Interactive JSON viewer component for Angular applications with syntax highlighting and collapsible nodes.
@@ -33,6 +48,21 @@ Interactive JSON viewer component for Angular applications with syntax highlight
 - Search functionality
 
 **Installation:** `npm install @dasch-ng/json-viewer`
+
+---
+
+### [Keyboard Shortcuts](/libraries/keyboard-shortcuts)
+
+App-wide keyboard shortcuts with platform-aware labels.
+
+**Key Features:**
+
+- One document listener for all shortcuts
+- Ignores typing in inputs by default
+- Cmd on macOS, Ctrl elsewhere
+- Pipe for `⌘K` or `Ctrl+K` labels
+
+**Installation:** `npm install @dasch-ng/keyboard-shortcuts`
 
 ---
 
@@ -122,6 +152,18 @@ Helpers for Vitest-based Angular tests.
 - jsdom stubs
 
 **Installation:** `npm install @dasch-ng/testing`
+
+### [Unsaved Changes](/libraries/unsaved-changes)
+
+Warn before leaving a page with unsaved changes.
+
+**Key Features:**
+
+- Router guard for in-app navigation
+- Replaceable confirm dialog
+- `beforeunload` directive for closing the tab
+
+**Installation:** `npm install @dasch-ng/unsaved-changes`
 
 ---
 
