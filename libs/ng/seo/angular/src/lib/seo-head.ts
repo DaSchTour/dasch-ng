@@ -13,6 +13,11 @@ export const SEO_ROUTE_DATA_KEY = 'seo';
 export interface SeoRouteData {
   /** Adds `<meta name="robots" content="noindex">`. */
   noindex?: boolean;
+  /**
+   * Marks the route as a not-found page: `noindex, follow` and no canonical, `hreflang` alternates or `og:url`.
+   * Wildcard routes (`path: '**'`) are detected without it.
+   */
+  notFound?: boolean;
   /** Canonical path or absolute URL. Defaults to the current path without query string and fragment. */
   canonical?: string;
   /** Alternate language versions: `hreflang` to path or absolute URL. */
@@ -77,11 +82,17 @@ export class SeoHeadSync {
 
   /** Reads the route data of the current router state and updates the head. */
   sync(): void {
-    const data = this.routeData();
-    this.setMeta('name', 'robots', data.noindex ? 'noindex' : this.isFilteredPage() ? 'noindex, follow' : null);
+    const { data, notFound } = this.routeData();
+    this.setMeta('name', 'robots', data.noindex ? 'noindex' : notFound || this.isFilteredPage() ? 'noindex, follow' : null);
     this.setMeta('property', 'og:locale', data.locale ?? null);
 
     if (!this.origin || !isHttpOrigin(this.origin)) return;
+    if (notFound) {
+      this.setLink('canonical', null);
+      this.setMeta('property', 'og:url', null);
+      this.setAlternates([]);
+      return;
+    }
     const base = this.origin.replace(/\/+$/, '');
     const canonical = this.resolve(base, data.canonical ?? this.router.url.split(/[?#]/)[0]);
     this.setLink('canonical', canonical);
@@ -104,10 +115,11 @@ export class SeoHeadSync {
     });
   }
 
-  private routeData(): SeoRouteData {
+  private routeData(): { data: SeoRouteData; notFound: boolean } {
     let route: ActivatedRouteSnapshot = this.router.routerState.snapshot.root;
     while (route.firstChild) route = route.firstChild;
-    return (route.data[SEO_ROUTE_DATA_KEY] as SeoRouteData | undefined) ?? {};
+    const data = (route.data[SEO_ROUTE_DATA_KEY] as SeoRouteData | undefined) ?? {};
+    return { data, notFound: !!data.notFound || route.routeConfig?.path === '**' };
   }
 
   /** Resolves a path against the origin. Only http(s) results are accepted. */

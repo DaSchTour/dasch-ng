@@ -389,6 +389,8 @@ Per route, set `data.seo`:
 
 After every navigation the head gets `link rel="canonical"`, `og:url`, `og:locale`, `hreflang` alternates and, with `noindex`, `<meta name="robots" content="noindex">`. Tags are replaced, never duplicated. Only tags the library wrote (marked with `data-seo-head`) are removed again, so a `robots` or `og:locale` tag you set yourself stays. An existing `canonical` or `og:url` tag is taken over and updated. Only `http` and `https` URLs are written.
 
+A not-found page gets `<meta name="robots" content="noindex, follow">` and no `canonical`, `hreflang` alternates or `og:url`. Wildcard routes (`path: '**'`) are detected automatically, any other route can opt in with `data: { seo: { notFound: true } }`. Plain `noindex: true` keeps the canonical, only the wildcard or `notFound` route removes it.
+
 `SEO_ORIGIN` defaults to `null`. While it is `null`, the URL based tags are left untouched (so a client without an origin does not erase server-rendered ones); `noindex` and `og:locale` still work. In an SSR app derive it from the request with the allow list:
 
 ```typescript
@@ -555,6 +557,8 @@ providers: [provideFileRouter(), provideSeoOrigin({ siteUrl: 'https://example.co
 - `setNotFoundStatus()` and `setUnavailableStatus(retryAfterSeconds)` set `404` or `503` with `Retry-After` on the server response. In the browser they do nothing. Call them in an injection context.
 - `redirectTo('/de/about', 302)` sets status and `Location` on the server and navigates with `replaceUrl` in the browser. Only paths are accepted, never other hosts.
 - `provideSeoOrigin({ siteUrl?, allowedHosts? })` fills `SEO_ORIGIN`: a configured URL wins, otherwise the server derives it from the request (allowed hosts only) and the browser uses `location.origin`.
+
+The catch-all page (`[...not-found].page.ts`) is a wildcard route, so `provideSeoHead()` gives it `noindex, follow` and no canonical automatically. Call `setNotFoundStatus()` in that page to send the `404` status code.
 
 ### Filter states
 

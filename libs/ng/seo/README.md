@@ -74,6 +74,8 @@ bootstrapApplication(App, {
 inject(JsonLd).set('organization', { '@context': 'https://schema.org', '@type': 'Organization', name: 'Acme' });
 ```
 
+Not-found pages get `noindex, follow` and no canonical, `hreflang` or `og:url`. Wildcard routes (`path: '**'`, also the AnalogJS catch-all page) are detected automatically, other routes opt in with `data: { seo: { notFound: true } }`. Plain `noindex` keeps the canonical.
+
 ## Nitro, h3 and AnalogJS
 
 ```typescript
