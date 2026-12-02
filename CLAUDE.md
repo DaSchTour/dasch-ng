@@ -125,6 +125,7 @@ libs/
 │   ├── resize-observer/    # Angular ResizeObserver wrapper
 │   ├── route-signals/      # Route state as signals (Angular)
 │   ├── unsaved-changes/    # Leave-page protection: router guard, beforeunload (Angular)
+│   ├── testing/            # Helpers for Vitest-based Angular tests
 │   └── utils/              # Angular utilities (pipes, helpers)
 ├── rxjs/
 │   └── operators/       # Custom RxJS operators (Vite-based)
@@ -187,6 +188,7 @@ Check new code against these rules before choosing a library. Dependencies only 
 | `resize-observer`, `mutation-observer`, `intersection-observer` | One browser observer API each, as service plus directive                                                       | —                                   |
 | `gravatar`                                                      | Gravatar URLs, pipe, directive                                                                                 | —                                   |
 | `keyboard-shortcuts`                                            | App-wide shortcut registry (one document listener), platform detection and labels, pipe                        | `@angular/common`                   |
+| `testing`                                                       | Helpers for Vitest-based Angular tests: snapshot serializer, `flushUI`, jsdom stubs                            | `vitest`                            |
 | planned: file handling                                          | Download service/directive, file drop and file select, `ControlValueAccessor` for files; builds on `web-utils` | `@angular/forms`                    |
 
 **4. Angular components** (own UI and styles)

@@ -146,6 +146,7 @@
       "json-viewer",
       "pdf-viewer",
       "route-signals",
+      "testing",
       "unsaved-changes",
       "validators",
       "web-utils",
