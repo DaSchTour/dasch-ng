@@ -56,6 +56,8 @@ describe('buildLlmsTxt', () => {
     ['empty title', { title: ' ' }],
     ['control character in title', { title: 'a\u0000b' }],
     ['H1 in details', { details: ['ok\n# Another'] }],
+    ['indented H2 in details', { details: ['ok\n   ## Sneaky'] }],
+    ['setext heading in details', { details: ['Sneaky\n======'] }],
     ['H2 in details', { details: ['## Sneaky'] }],
     ['javascript link', { sections: [{ title: 'S', links: [{ title: 'x', url: 'javascript:alert(1)' }] }] }],
     ['protocol-relative link', { sections: [{ title: 'S', links: [{ title: 'x', url: '//evil.test' }] }] }],

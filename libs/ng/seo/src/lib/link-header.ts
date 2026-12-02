@@ -19,6 +19,7 @@ function quote(value: string): string {
 
 // RFC 8187 attr-char: letters, digits and !#$&+-.^_`|~. encodeURIComponent keeps ! ' ( ) * unescaped as well.
 function encode8187(value: string): string {
+  if (/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(value)) throw new TypeError('Link title must be well-formed Unicode');
   return encodeURIComponent(value).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 }
 
