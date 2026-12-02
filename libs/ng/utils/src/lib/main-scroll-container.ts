@@ -53,10 +53,7 @@ class MainViewportScroller extends ViewportScroller {
 
   scrollToAnchor(anchor: string, options?: ScrollOptions): void {
     const container = this.container.element();
-    const target =
-      container?.querySelector<HTMLElement>(`#${CSS.escape(anchor)}`) ??
-      this.document.getElementById(anchor) ??
-      (this.document.getElementsByName(anchor)[0] as HTMLElement | undefined);
+    const target = this.document.getElementById(anchor) ?? (this.document.getElementsByName(anchor)[0] as HTMLElement | undefined);
     if (!target) return;
     const [left, offsetTop] = this.offset();
     if (container?.contains(target)) {

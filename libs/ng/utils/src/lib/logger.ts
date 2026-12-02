@@ -65,7 +65,8 @@ export class Logger {
 
   /** Reports an error to the sinks (and the console, see {@link LoggerConfig.console}). Never filtered by level. */
   captureException(error: unknown): void {
-    if (this.toConsole) console.error(error);
+    // Without a sink for exceptions, keep Angular's default of printing them, so replacing the ErrorHandler never hides errors.
+    if (this.config.console ?? (isDevMode() || !this.sinks.some((sink) => sink.captureException))) console.error(error);
     this.each((sink) => sink.captureException?.(error));
   }
 
