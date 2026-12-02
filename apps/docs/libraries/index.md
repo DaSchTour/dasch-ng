@@ -21,6 +21,21 @@ Generate Gravatar URLs and integrate Gravatar images into your Angular applicati
 
 ---
 
+### [Intersection Observer](/libraries/intersection-observer)
+
+Angular wrapper for the IntersectionObserver API with RxJS integration.
+
+**Key Features:**
+
+- Directive and service API
+- `isIntersecting()` signal
+- Re-check for infinite-scroll sentinels
+- Safe on the server
+
+**Installation:** `npm install @dasch-ng/intersection-observer`
+
+---
+
 ### [JSON Viewer](/libraries/json-viewer)
 
 Interactive JSON viewer component for Angular applications with syntax highlighting and collapsible nodes.
@@ -123,6 +138,20 @@ Angular route state as signals for reactive routing.
 - Reactive routing patterns
 
 **Installation:** `npm install @dasch-ng/route-signals`
+
+---
+
+### [Unsaved Changes](/libraries/unsaved-changes)
+
+Warn before leaving a page with unsaved changes.
+
+**Key Features:**
+
+- Router guard for in-app navigation
+- Replaceable confirm dialog
+- `beforeunload` directive for closing the tab
+
+**Installation:** `npm install @dasch-ng/unsaved-changes`
 
 ---
 

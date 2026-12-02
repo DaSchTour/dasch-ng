@@ -137,6 +137,7 @@
     "projects": [
       "resize-observer",
       "keyboard-shortcuts",
+      "intersection-observer",
       "mutation-observer",
       "gravatar",
       "material-right-sheet",
@@ -145,6 +146,7 @@
       "json-viewer",
       "pdf-viewer",
       "route-signals",
+      "unsaved-changes",
       "validators",
       "web-utils",
       "decorators",
