@@ -47,6 +47,18 @@ describe('Toasts', () => {
     expect(document.querySelector('dasch-ui-toast-container')).toBeNull();
   });
 
+  it('clears timers and the overlay when the application is destroyed', () => {
+    setup();
+    const reasons: ToastDismissReason[] = [];
+    toasts.show({ message: 'Saved' }).afterDismissed.subscribe((reason) => reasons.push(reason));
+    render();
+    TestBed.resetTestingModule();
+
+    expect(reasons).toEqual(['dismissed']);
+    expect(document.querySelector('dasch-ui-toast-container')).toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('uses role alert for errors and exposes the type', () => {
     setup();
     toasts.show({ message: 'Boom', type: 'error' });

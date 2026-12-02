@@ -1,5 +1,7 @@
+import { ViewportRuler } from '@angular/cdk/scrolling';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 
 import { ResizablePanelDirective } from './resizable-panel.directive';
@@ -104,6 +106,14 @@ describe('ResizablePanelDirective', () => {
     await settle();
     expect(fixture.componentInstance.width()).toBeCloseTo(maxRem());
     expect(panel().getBoundingClientRect().width).toBeLessThanOrEqual(window.innerWidth * 0.9 + 1);
+  });
+
+  it('does not cap the width without a viewport (server)', async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: ViewportRuler, useValue: { change: () => of(), getViewportSize: () => ({ width: 0, height: 0 }) } }],
+    });
+    await create();
+    expect(panel().style.width).toBe('14rem');
   });
 
   it('applies the limits to a width set from outside, without rewriting the model', async () => {

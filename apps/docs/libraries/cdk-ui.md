@@ -68,7 +68,7 @@ export class Toolbar {}
 | `daschUiTooltip`          | -                                   | Text or `TemplateRef`. An empty string, `null` or `undefined` shows nothing.                                                 |
 | `daschUiTooltipPosition`  | `['top', 'bottom', 'start', 'end']` | One side or a list of preferred sides. The next one is used if it does not fit. `start` and `end` follow the text direction. |
 | `daschUiTooltipShowDelay` | `300`                               | Milliseconds before the tooltip appears.                                                                                     |
-| `daschUiTooltipHideDelay` | `0`                                 | Milliseconds before the tooltip disappears.                                                                                  |
+| `daschUiTooltipHideDelay` | `100`                               | Milliseconds before the tooltip disappears. The pointer can move onto the tooltip within this time.                          |
 | `daschUiTooltipDisabled`  | `false`                             | Turns the tooltip off.                                                                                                       |
 
 Behaviour:
@@ -76,7 +76,7 @@ Behaviour:
 - Shows on hover and on keyboard focus. Focus caused by a mouse click does not show it.
 - Hides on mouse leave, blur, `Escape` and when anything on the page scrolls.
 - The overlay has `role="tooltip"`. While it is shown, the host gets `aria-describedby` pointing to it (an existing value is kept and restored).
-- The tooltip does not take pointer events, so it disappears as soon as the pointer leaves the host.
+- The tooltip stays open while the pointer is over it (WCAG 1.4.13). It closes on mouse leave, blur or `Escape`.
 - `show()`, `hide()`, `scheduleShow()` and `scheduleHide()` are available through `exportAs: 'daschUiTooltip'`.
 
 ### Styling

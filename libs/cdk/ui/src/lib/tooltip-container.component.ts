@@ -25,7 +25,6 @@ import { ChangeDetectionStrategy, Component, computed, input, TemplateRef, ViewE
       font-size: var(--dasch-ui-tooltip-font-size, 0.875rem);
       line-height: 1.4;
       overflow-wrap: anywhere;
-      pointer-events: none;
     }
   `,
   encapsulation: ViewEncapsulation.None,

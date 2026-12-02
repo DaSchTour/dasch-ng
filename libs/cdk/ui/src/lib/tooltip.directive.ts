@@ -23,7 +23,7 @@ let nextId = 0;
  * or `undefined` means "no tooltip".
  *
  * - Shows on hover and on keyboard focus (not after a mouse click), hides on mouse leave, blur,
- *   `Escape` and scroll.
+ *   `Escape` and scroll. It stays open while the pointer is over the tooltip itself.
  * - The overlay has `role="tooltip"` and, while shown, the host gets `aria-describedby`
  *   (appended to an existing value).
  * - Unstyled apart from a small structural stylesheet. Style it with the CSS custom properties
@@ -63,8 +63,8 @@ export class TooltipDirective {
   readonly position = input<TooltipPosition | TooltipPosition[]>(['top', 'bottom', 'start', 'end'], { alias: 'daschUiTooltipPosition' });
   /** Delay in milliseconds before the tooltip appears. */
   readonly showDelay = input(300, { alias: 'daschUiTooltipShowDelay' });
-  /** Delay in milliseconds before the tooltip disappears. */
-  readonly hideDelay = input(0, { alias: 'daschUiTooltipHideDelay' });
+  /** Delay in milliseconds before the tooltip disappears. The short default lets the pointer move onto the tooltip. */
+  readonly hideDelay = input(100, { alias: 'daschUiTooltipHideDelay' });
   /** Turns the tooltip off without removing the content. */
   readonly disabled = input(false, { alias: 'daschUiTooltipDisabled' });
 
@@ -133,6 +133,10 @@ export class TooltipDirective {
       this.describedByBefore = this.element.getAttribute('aria-describedby');
       this.element.setAttribute('aria-describedby', [this.describedByBefore, this.id].filter(Boolean).join(' '));
       this.componentRef = this.overlayRef.attach(new ComponentPortal(TooltipContainerComponent));
+      // hoverable content (WCAG 1.4.13): the tooltip stays while the pointer is on it
+      const pane = this.overlayRef.overlayElement;
+      pane.addEventListener('mouseenter', () => this.clearTimer());
+      pane.addEventListener('mouseleave', () => this.scheduleHide());
       this.componentRef.setInput('id', this.id);
     }
     this.componentRef?.setInput('content', content);

@@ -53,7 +53,11 @@ export class ResizablePanelDirective {
   readonly label = input<string | null>(null, { alias: 'daschUiResizablePanelLabel' });
 
   /** Largest width in rem for the current viewport, never below the minimum width. */
-  readonly maxWidth = computed(() => Math.max(this.min(), (this.viewport() * this.maxShare()) / remInPx()));
+  readonly maxWidth = computed(() => {
+    const viewport = this.viewport();
+    // the server has no viewport (width 0): do not cap the width there
+    return viewport > 0 ? Math.max(this.min(), (viewport * this.maxShare()) / remInPx()) : Number.POSITIVE_INFINITY;
+  });
   /** The width that is applied: `width` held between the limits. */
   readonly effectiveWidth = computed(() => this.clamp(this.width()));
 

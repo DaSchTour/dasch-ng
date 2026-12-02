@@ -91,6 +91,24 @@ describe('TooltipDirective', () => {
     expect(tooltip()).toBeNull();
   });
 
+  it('stays open while the pointer is on the tooltip (WCAG 1.4.13)', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    fixture.componentInstance.showDelay.set(0);
+    fixture.componentInstance.hideDelay.set(100);
+    await settle();
+
+    host.dispatchEvent(new MouseEvent('mouseenter'));
+    host.dispatchEvent(new MouseEvent('mouseleave'));
+    const pane = tooltip()!.parentElement!;
+    pane.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(1000);
+    expect(tooltip()).not.toBeNull();
+
+    pane.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(100);
+    expect(tooltip()).toBeNull();
+  });
+
   it('links host and tooltip with aria-describedby and restores the old value on hide', async () => {
     fixture.componentInstance.showDelay.set(0);
     await settle();

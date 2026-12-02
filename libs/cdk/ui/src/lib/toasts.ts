@@ -5,6 +5,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   Injectable,
   InjectionToken,
@@ -129,6 +130,11 @@ export class Toasts {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly queue = signal<ToastState[]>([]);
   private overlayRef: OverlayRef | null = null;
+
+  constructor() {
+    // clears timers and the overlay when the application is destroyed
+    inject(DestroyRef).onDestroy(() => this.dismissAll());
+  }
 
   /** Toasts that are on screen right now. */
   readonly visible = computed<readonly Toast[]>(() => this.queue().slice(0, this.config.maxVisible));
