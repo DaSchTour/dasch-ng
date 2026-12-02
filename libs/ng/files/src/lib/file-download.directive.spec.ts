@@ -54,6 +54,14 @@ describe('FileDownloadDirective', () => {
     expect(anchor.hasAttribute('aria-busy')).toBe(false);
   });
 
+  it('leaves modified clicks to the browser', () => {
+    const { anchor } = setup();
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    anchor.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    http.expectNone('/api/report.pdf');
+  });
+
   it('ignores clicks while a download runs', () => {
     const { anchor } = setup();
     anchor.click();

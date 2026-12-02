@@ -59,9 +59,9 @@ export class FileDownloadService {
   private fileNameFromUrl(url: string): string {
     const segment = new URL(url, this.document.baseURI).pathname.split('/').filter(Boolean).pop() ?? '';
     try {
-      return decodeURIComponent(segment) || 'download';
+      return baseName(decodeURIComponent(segment)) || 'download';
     } catch {
-      return segment || 'download';
+      return baseName(segment) || 'download';
     }
   }
 
@@ -108,7 +108,8 @@ export class FileDownloadService {
   }
 }
 
-/** Strips path separators, as `parseContentDisposition` leaves them in. Empty if nothing is left. */
+/** Strips path separators and control characters (also from decoded URL segments). Empty if nothing usable is left. */
 function baseName(name: string): string {
-  return name.replaceAll('\\', '/').split('/').pop() ?? '';
+  const base = (name.replaceAll('\\', '/').split('/').pop() ?? '').replace(/\p{Cc}/gu, '').trim();
+  return base === '.' || base === '..' ? '' : base;
 }

@@ -57,6 +57,16 @@ describe('FileDownloadService', () => {
     await vi.waitFor(() => expect(next).toHaveBeenCalledWith('x.bin'));
   });
 
+  it.each([
+    ['attachment; filename=".."', '/files/x.bin', 'x.bin'],
+    ['attachment; filename=" "', '/files/x.bin', 'x.bin'],
+    ['', '/files/a%01b.txt', 'ab.txt'],
+    ['', '/files/..%2F..%2Fevil.sh', 'evil.sh'],
+  ])('sanitizes the file name (%s, %s)', async (disposition, url, expected) => {
+    const { next } = run(url, disposition ? { 'Content-Disposition': disposition } : {}, new Blob(['a'], { type: 'text/plain' }));
+    await vi.waitFor(() => expect(next).toHaveBeenCalledWith(expected));
+  });
+
   it('ignores trailing slashes in the URL', async () => {
     const { next } = run('/files/x.bin////', {}, new Blob(['a'], { type: 'text/plain' }));
     await vi.waitFor(() => expect(next).toHaveBeenCalledWith('x.bin'));

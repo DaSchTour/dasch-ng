@@ -35,9 +35,14 @@ export class FileDownloadDirective {
   readonly fileDownloadError = output<unknown>();
 
   /** `true` while a download is running. */
-  readonly downloading = signal(false);
+  private readonly _downloading = signal(false);
+  readonly downloading = this._downloading.asReadonly();
 
   protected onClick(event: MouseEvent): void {
+    // Keep "open in new tab", "save link as" and similar gestures with the browser.
+    if (event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
     const url = this.fileDownload() || this.element.getAttribute('href');
     // Not downloadable through HttpClient (e.g. cross-origin): let the browser follow the link.
     if (!url || !this.service.isAllowed(url)) {
@@ -47,17 +52,17 @@ export class FileDownloadDirective {
     if (this.downloading()) {
       return;
     }
-    this.downloading.set(true);
+    this._downloading.set(true);
     this.service
       .download(url, this.fileDownloadName())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (name) => this.fileDownloaded.emit(name),
         error: (error) => {
-          this.downloading.set(false);
+          this._downloading.set(false);
           this.fileDownloadError.emit(error);
         },
-        complete: () => this.downloading.set(false),
+        complete: () => this._downloading.set(false),
       });
   }
 }
