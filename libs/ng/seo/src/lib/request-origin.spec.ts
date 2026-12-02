@@ -1,4 +1,4 @@
-import { requestOrigin } from './request-origin';
+import { normalizeOrigin, requestOrigin } from './request-origin';
 
 const options = { allowedHosts: ['example.com', 'localhost:4000'] };
 
@@ -51,5 +51,12 @@ describe('requestOrigin', () => {
 
   it.each(['javascript', 'ftp', 'https://evil.com', 'file'])('returns null for protocol %s', (proto) => {
     expect(requestOrigin({ host: 'example.com', 'x-forwarded-proto': proto }, options)).toBeNull();
+  });
+});
+
+describe('normalizeOrigin', () => {
+  it('strips the trailing slash', () => expect(normalizeOrigin('https://Example.com/')).toBe('https://example.com'));
+  it.each(['example.com', 'javascript:alert(1)', 'https://example.com/path', 'https://user@example.com', 'https://example.com?x'])('rejects %s', (value) => {
+    expect(() => normalizeOrigin(value)).toThrow(TypeError);
   });
 });
