@@ -117,9 +117,14 @@ export class SeoHeadSync {
 
   private routeData(): { data: SeoRouteData; notFound: boolean } {
     let route: ActivatedRouteSnapshot = this.router.routerState.snapshot.root;
-    while (route.firstChild) route = route.firstChild;
+    // AnalogJS nests the page below the wildcard route, so every level is checked.
+    let wildcard = false;
+    while (route.firstChild) {
+      route = route.firstChild;
+      wildcard ||= route.routeConfig?.path === '**';
+    }
     const data = (route.data[SEO_ROUTE_DATA_KEY] as SeoRouteData | undefined) ?? {};
-    return { data, notFound: !!data.notFound || route.routeConfig?.path === '**' };
+    return { data, notFound: !!data.notFound || wildcard };
   }
 
   /** Resolves a path against the origin. Only http(s) results are accepted. */

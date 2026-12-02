@@ -140,7 +140,8 @@ describe('SeoHeadSync', () => {
           provideRouter([
             route('products/:id', { alternates: { en: '/en/products', de: '/de/produkte' }, xDefault: 'en' }),
             route('gone', { notFound: true, canonical: '/gone' }),
-            route('**'),
+            // Nested like the catch-all page of AnalogJS.
+            { path: '**', children: [route('')] },
           ]),
           provideSeoHead(),
         ],
