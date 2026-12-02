@@ -144,6 +144,18 @@ const pageSize = persistedSignal('page-size', 25);
 
 - `OverflowDirective` (`[daschNgOverflow]`) - Tells whether text is cut off by ellipsis or line clamp, e.g. to show a tooltip only then
 
+**Logging:**
+
+- `Logger`, `LOG_SINK`, `provideLogger()`, `provideLoggerErrorHandler()` - Levels with a minimum level, pluggable sinks for error tracking, no console output in production unless configured
+
+**Test IDs:**
+
+- `TestIdDirective` (`[daschNgTestId]`), `provideTestIdContext()`, `provideTestIdConfig()` - Stable `data-test-id` attributes built from nested context, e.g. `checkout-address-submit-0`; attribute name configurable, can be switched off
+
+**Scrolling:**
+
+- `MainScrollContainerDirective` (`[daschNgMainScrollContainer]`), `provideMainViewportScroller()` - Router scroll restoration and anchor scrolling inside a scrolling main area instead of the window
+
 ## Documentation
 
 Full documentation is available at [dasch.ng](https://dasch.ng/libraries/ng-utils)
