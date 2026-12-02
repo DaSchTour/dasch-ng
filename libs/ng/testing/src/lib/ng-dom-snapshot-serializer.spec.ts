@@ -53,4 +53,22 @@ describe('ngDomSnapshotSerializer', () => {
     `);
     expect(el.innerHTML).toBe(before);
   });
+
+  it('ignores values that are not elements', () => {
+    expect(ngDomSnapshotSerializer.test('text')).toBe(false);
+    expect(ngDomSnapshotSerializer.test(null)).toBe(false);
+    expect(ngDomSnapshotSerializer.test({})).toBe(false);
+    expect(ngDomSnapshotSerializer.test(document.createElement('div'))).toBe(true);
+  });
+
+  it('removes aria references that only point to generated ids, even with extra whitespace', () => {
+    const el = render('<div aria-owns=" cdk-overlay-1  mat-option-2 " aria-controls="mat-x-1 keep"></div>');
+    expect(el).toMatchInlineSnapshot(`
+      <div>
+        <div
+          aria-controls="keep"
+        />
+      </div>
+    `);
+  });
 });

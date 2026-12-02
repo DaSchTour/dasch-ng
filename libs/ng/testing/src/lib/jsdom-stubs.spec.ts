@@ -35,6 +35,20 @@ describe('jsdom stubs', () => {
     expect(query.dispatchEvent(new Event('change'))).toBe(false);
   });
 
+  it('encodes an empty call to an empty array', () => {
+    installTextEncoderStub();
+    expect(new TextEncoder().encode().length).toBe(0);
+  });
+
+  it('skips matchMedia when there is no window', () => {
+    vi.stubGlobal('window', undefined);
+    try {
+      expect(() => installMatchMediaStub()).not.toThrow();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('installs IntersectionObserver and ResizeObserver stubs', () => {
     installIntersectionObserverStub();
     installResizeObserverStub();

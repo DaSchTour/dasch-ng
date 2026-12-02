@@ -40,6 +40,6 @@ function clean(element: Element): Element {
  * ```
  */
 export const ngDomSnapshotSerializer: SnapshotSerializer = {
-  test: (value: unknown) => value instanceof Element && !cleaned.has(value),
+  test: (value: unknown) => typeof Element !== 'undefined' && value instanceof Element && !cleaned.has(value),
   serialize: (value, config, indentation, depth, refs, printer) => printer(clean(value as Element), config, indentation, depth, refs),
 };
