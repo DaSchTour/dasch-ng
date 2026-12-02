@@ -85,4 +85,24 @@ describe('htmlToMarkdownDocument', () => {
   it('rejects an invalid origin', () => {
     expect(() => htmlToMarkdownDocument('<p>x</p>', { convert, origin: 'javascript:alert(1)' })).toThrow(TypeError);
   });
+
+  it.each([
+    ['unterminated comments', '<!--'],
+    ['unterminated scripts', '<script>'],
+    ['unterminated templates', '<template '],
+    ['unclosed main elements', '<main>'],
+    ['unclosed head elements', '<head>'],
+    ['unclosed titles', '<head><title>'],
+    ['unterminated meta tags', '<head><meta '],
+  ])('handles %s in linear time', (_name, piece) => {
+    const html = piece.repeat(Math.ceil(300_000 / piece.length));
+    const start = performance.now();
+    htmlToMarkdownDocument(html, { convert: (h) => h });
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
+  it('uses the last </main> and the whole body of an unclosed <body>', () => {
+    expect(htmlToMarkdownDocument('<main>a</main>b<main>c</main>', { convert: (h) => h })).toBe('a</main>b<main>c\n');
+    expect(htmlToMarkdownDocument('<head><title>T</title></head><body>x', { convert: (h) => h })).toBe('---\ntitle: "T"\n---\n\nx\n');
+  });
 });

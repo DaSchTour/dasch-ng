@@ -1,4 +1,4 @@
-import { siteCacheHeaders } from '@dasch-ng/seo';
+import { normalizeOrigin, siteCacheHeaders } from '@dasch-ng/seo';
 import { defineEventHandler, type EventHandler, type H3Event, setResponseHeader, setResponseHeaders, setResponseStatus } from 'h3';
 import { resolveSiteOrigin, type SiteOriginOptions } from './origin';
 
@@ -27,6 +27,8 @@ export interface SeoHandlerOptions {
  * on request, CORS. When no trusted origin is available it answers `500` with a fixed text and no details, because
  * a document with a wrong origin would be worse than none.
  *
+ * @throws TypeError or RangeError at creation for an invalid `siteUrl` or `cacheSeconds`.
+ *
  * @example
  * // src/server/routes/sitemap.xml.ts
  * export default defineSeoHandler({
@@ -36,6 +38,9 @@ export interface SeoHandlerOptions {
  * });
  */
 export function defineSeoHandler(options: SeoHandlerOptions): EventHandler {
+  // Configuration errors stop the server at startup, not on the first request.
+  if (options.origin.siteUrl !== undefined) normalizeOrigin(options.origin.siteUrl, 'siteUrl');
+  siteCacheHeaders({ configured: true, maxAge: options.cacheSeconds });
   return defineEventHandler(async (event) => {
     const site = resolveSiteOrigin(event, options.origin);
     if (!site) {

@@ -501,7 +501,7 @@ Middleware files run in alphabetical order before routes. Name them so that the 
 
 ### Real 404 responses
 
-A single page app answers every unknown path with `200` and the app shell. `notFoundHandler` answers a real `404` for unknown `/.well-known/**` and `*.md` paths (the path is decoded and normalized first, so `../` and `%2e%2e` do not get around it). Other paths pass through.
+A single page app answers every unknown path with `200` and the app shell. `notFoundHandler` answers a real `404` for unknown `/.well-known/**` and `*.md` paths (the path is decoded and normalized first, so `../` and `%2e%2e` do not get around it). Other paths pass through. The `markdown` variant is middleware and runs before every route, so do not use it if your app serves `.md` files itself.
 
 ```typescript
 // src/server/routes/.well-known/[...path].ts  (files with a specific name still win)
@@ -524,7 +524,7 @@ const turndown = new TurndownService();
 export default defineNitroPlugin(markdownNegotiation({ convert: (html) => turndown.turndown(html), origin: 'https://example.com' }));
 ```
 
-In the `beforeResponse` hook, an HTML page is converted when the request prefers `text/markdown` (see `prefersMarkdown`). The status code stays, `Content-Type` becomes Markdown and `x-markdown-tokens` is an estimate of the size. HTML responses always get `Vary: Accept`. Only `GET` and `HEAD` with a string body are converted, and if the converter throws, the HTML is sent. The `origin` is configuration: the `Host` header is never used. Streamed responses are not converted.
+In the `beforeResponse` hook, an HTML page is converted when the request prefers `text/markdown` (see `prefersMarkdown`). The status code stays, `Content-Type` becomes Markdown and `x-markdown-tokens` is an estimate of the size. HTML responses always get `Vary: Accept`. Only `GET` and `HEAD` with a string body are converted, and if the converter throws, the HTML is sent. The `origin` is configuration: the `Host` header is never used. Streamed responses, pages above 5 MB and files that Nitro serves directly (prerendered pages, public assets) are not converted. Without a `Content-Type` on the response, the body must start with `<!doctype html` or `<html`.
 
 ## AnalogJS
 

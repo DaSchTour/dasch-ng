@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { EnvironmentProviders, inject, makeEnvironmentProviders } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { EnvironmentProviders, PLATFORM_ID, inject, makeEnvironmentProviders } from '@angular/core';
 import { injectRequest } from '@analogjs/router/tokens';
 import { normalizeOrigin, requestOrigin } from '@dasch-ng/seo';
 import { SEO_ORIGIN } from '@dasch-ng/seo/angular';
@@ -29,7 +29,8 @@ export function provideSeoOrigin(options: SeoOriginOptions = {}): EnvironmentPro
         if (siteUrl) return siteUrl;
         const request = injectRequest();
         if (request) return options.allowedHosts ? requestOrigin(request.headers, { allowedHosts: options.allowedHosts }) : null;
-        return inject(DOCUMENT).defaultView?.location.origin ?? null;
+        // Only a real browser: a server side DOM (prerendering) has a `location` too, but not the public one.
+        return isPlatformBrowser(inject(PLATFORM_ID)) ? (inject(DOCUMENT).defaultView?.location.origin ?? null) : null;
       },
     },
   ]);

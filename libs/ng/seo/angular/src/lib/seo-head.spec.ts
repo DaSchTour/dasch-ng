@@ -167,6 +167,8 @@ describe('SeoHeadSync', () => {
       expect(await robots('/list?q=shoes')).toBe('noindex, follow');
       expect(await robots('/list?page=2')).toBe('noindex, follow');
       expect(await robots('/list?page=2&page=3')).toBe('noindex, follow');
+      expect(await robots('/list?page=1&page=3')).toBe('noindex, follow');
+      expect(await robots('/list?page=abc')).toBeNull();
       expect(await robots('/list?lang=de')).toBeNull();
     });
 

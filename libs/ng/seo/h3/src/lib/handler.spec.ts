@@ -32,6 +32,12 @@ describe('defineSeoHandler', () => {
     expect(res.headers.get('cache-control')).toBe('no-store');
   });
 
+  it('rejects a bad siteUrl or cacheSeconds at creation', () => {
+    expect(() => handler({ siteUrl: '' })).toThrow(TypeError);
+    expect(() => handler({ siteUrl: 'https://example.com/path' })).toThrow(TypeError);
+    expect(() => handler(configured, { cacheSeconds: -1 })).toThrow(RangeError);
+  });
+
   it('answers 500 when neither siteUrl nor allowedHosts is set', async () => {
     expect((await serve([handler({})])('/', { host: 'example.com' })).status).toBe(500);
   });

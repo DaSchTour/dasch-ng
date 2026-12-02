@@ -95,4 +95,29 @@ describe('markdownNegotiation', () => {
     expect(res.status).toBe(200);
     expect(text.startsWith('---\ntitle: "a: \\"b\\" --- x: y"\n---\n')).toBe(true);
   });
+
+  it('sniffs the body when the handler sets no Content-Type (h3 then sends HTML)', async () => {
+    const res = await app(
+      {},
+      defineEventHandler(() => HTML),
+    )('/', { accept: 'text/markdown' });
+    expect(res.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
+    expect(res.headers.get('vary')).toBe('Accept');
+    expect(
+      await (
+        await app(
+          {},
+          defineEventHandler(() => 'plain text'),
+        )('/', { accept: 'text/markdown' })
+      ).text(),
+    ).toBe('plain text');
+  });
+
+  it('sends bodies above 5 MB as HTML', async () => {
+    const huge = defineEventHandler((event) => {
+      setResponseHeader(event, 'Content-Type', 'text/html');
+      return `<main>${'a'.repeat(5_000_000)}</main>`;
+    });
+    expect((await app({}, huge)('/', { accept: 'text/markdown' })).headers.get('content-type')).toBe('text/html');
+  });
 });

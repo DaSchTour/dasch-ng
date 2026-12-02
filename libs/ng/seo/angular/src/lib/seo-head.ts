@@ -100,7 +100,7 @@ export class SeoHeadSync {
     const params = this.router.parseUrl(this.router.url).queryParams;
     return Object.entries(params).some(([key, value]) => {
       if (key !== pageParam) return !rule.allowedParams?.includes(key);
-      return Number([value].flat()[0]) > 1;
+      return [value].flat().some((v) => Number(v) > 1);
     });
   }
 

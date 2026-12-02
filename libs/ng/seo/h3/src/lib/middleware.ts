@@ -121,7 +121,8 @@ export function hostRedirectMiddleware(options: HostRedirectOptions): EventHandl
     const host = getRequestHeader(event, 'host')?.trim().toLowerCase();
     if (!host || !from.includes(host)) return;
     const { pathname, search } = splitPath(event);
-    if (CONTROL.test(pathname + search)) {
+    // A request target that is not a path (`GET http://x/ HTTP/1.1`) would be glued onto the host name.
+    if (!pathname.startsWith('/') || CONTROL.test(pathname + search)) {
       setResponseStatus(event, 400);
       return 'Bad Request';
     }

@@ -68,6 +68,54 @@ function attribute(tag: string, name: string): string | undefined {
 // A JSON string is a valid double-quoted YAML scalar, so quotes, colons, `---` and line breaks cannot break out.
 const yaml = (value: string) => JSON.stringify(value.replace(/\s+/g, ' ').trim());
 
+/** Removes comments and script/style/template blocks in one pass. An unterminated block swallows the rest, as in a browser. */
+function stripBlocks(html: string): string {
+  const open = /<!--|<(script|style|template)\b/gi;
+  let out = '';
+  let from = 0;
+  for (let m = open.exec(html); m; m = open.exec(html)) {
+    out += html.slice(from, m.index);
+    let end = -1;
+    if (m[1]) {
+      const tagEnd = html.indexOf('>', open.lastIndex);
+      const close = new RegExp(`</${m[1]}\\s*>`, 'gi');
+      close.lastIndex = tagEnd + 1;
+      if (tagEnd !== -1 && close.exec(html)) end = close.lastIndex;
+    } else {
+      const i = html.indexOf('-->', open.lastIndex);
+      if (i !== -1) end = i + 3;
+    }
+    if (end === -1) return out;
+    from = open.lastIndex = end;
+  }
+  return out + html.slice(from);
+}
+
+interface Element {
+  inner: string;
+  /** Range of the whole element in the searched text. */
+  start: number;
+  end: number;
+}
+
+/**
+ * Finds the first `<tag>` element: up to its first closing tag, or up to the last one with `last`, or (`toEnd`) up to
+ * the end of the text when it is never closed. Uses `indexOf` and one scan per search instead of lazy regular
+ * expressions, which take quadratic time on input like `<title>` repeated a hundred thousand times.
+ */
+function element(html: string, tag: string, { last = false, toEnd = false } = {}): Element | undefined {
+  const open = new RegExp(`<${tag}\\b`, 'i').exec(html);
+  const tagEnd = open ? html.indexOf('>', open.index) : -1;
+  if (!open || tagEnd === -1) return undefined;
+  const close = new RegExp(`</${tag}\\s*>`, 'gi');
+  close.lastIndex = tagEnd + 1;
+  let found: RegExpExecArray | null = null;
+  for (let m = close.exec(html); m; m = last ? close.exec(html) : null) found = m;
+  if (!found && !toEnd) return undefined;
+  const end = found ? found.index + found[0].length : html.length;
+  return { inner: html.slice(tagEnd + 1, found ? found.index : html.length), start: open.index, end };
+}
+
 /**
  * Turns an HTML page into a Markdown document for AI agents: YAML front matter (`title`, `description`, `canonical`
  * from the `<head>`), then the Markdown of `<main>` (or `<body>` when there is no `<main>`).
@@ -82,10 +130,10 @@ const yaml = (value: string) => JSON.stringify(value.replace(/\s+/g, ' ').trim()
  * htmlToMarkdownDocument(html, { convert: (h) => turndown.turndown(h), origin: 'https://example.com' });
  */
 export function htmlToMarkdownDocument(html: string, options: HtmlToMarkdownOptions): string {
-  const clean = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
-  const head = /<head\b[^>]*>([\s\S]*?)<\/head\s*>/i.exec(clean)?.[1] ?? '';
-  const title = /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(head)?.[1];
-  const tags = head.match(/<(?:meta|link)\b[^>]*>/gi) ?? [];
+  const clean = stripBlocks(html);
+  const head = element(clean, 'head');
+  const title = element(head?.inner ?? '', 'title')?.inner;
+  const tags = (head?.inner ?? '').match(/<(?:meta|link)\b[^<>]*>/gi) ?? [];
   const description = tags
     .map((t) => (/^<meta/i.test(t) && attribute(t, 'name')?.toLowerCase() === 'description' ? attribute(t, 'content') : undefined))
     .find(Boolean);
@@ -95,8 +143,9 @@ export function htmlToMarkdownDocument(html: string, options: HtmlToMarkdownOpti
     // eslint-disable-next-line no-control-regex
     .find((href) => href && /^https?:\/\//i.test(href) && !/[\s\u0000-\u001F\u007F]/.test(href));
 
-  const main = /<main\b[^>]*>([\s\S]*)<\/main\s*>/i.exec(clean)?.[1];
-  const body = main ?? /<body\b[^>]*>([\s\S]*?)(?:<\/body\s*>|$)/i.exec(clean)?.[1] ?? clean.replace(/<head\b[\s\S]*?<\/head\s*>/i, '');
+  const body =
+    (element(clean, 'main', { last: true }) ?? element(clean, 'body', { toEnd: true }))?.inner ??
+    (head ? clean.slice(0, head.start) + clean.slice(head.end) : clean);
   let markdown = options.convert(body).trim();
   if (options.origin !== undefined) {
     const origin = originOf(options.origin);

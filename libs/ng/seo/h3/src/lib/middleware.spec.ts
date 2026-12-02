@@ -1,5 +1,5 @@
 import { hostRedirectMiddleware, linkHeaderMiddleware, localeRedirectMiddleware, notFoundHandler, securityHeadersMiddleware } from './middleware';
-import { defineEventHandler } from 'h3';
+import { H3Event, defineEventHandler } from 'h3';
 import { serve } from './test-utils';
 
 const page = defineEventHandler(() => '<html></html>');
@@ -97,6 +97,16 @@ describe('hostRedirectMiddleware', () => {
   it('keeps the target host for paths that look like hosts', async () => {
     const res = await app('//evil.example/x', { host: 'www.example.com' });
     expect(res.headers.get('location')).toBe('https://example.com//evil.example/x');
+  });
+
+  it('refuses a request target that is not a path (absolute form), which would be glued onto the host', async () => {
+    const event = new H3Event(
+      { url: 'http://evil.example/x', method: 'GET', headers: { host: 'www.example.com' } } as unknown as H3Event['node']['req'],
+      { statusCode: 200 } as H3Event['node']['res'],
+    );
+    const handler = hostRedirectMiddleware({ from: 'www.example.com', to: 'https://example.com' });
+    expect(await handler(event)).toBe('Bad Request');
+    expect(event.node.res.statusCode).toBe(400);
   });
 
   it('ignores the main host and unknown hosts', async () => {
