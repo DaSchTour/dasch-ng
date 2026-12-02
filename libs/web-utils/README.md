@@ -119,7 +119,7 @@ Case- and diacritic-insensitive "contains" search that tolerates one typo. Exact
 
 ### `classifyHttpError(error)`, `hasHttpStatus(error, status)`, `HttpStatus`
 
-`classifyHttpError` returns `'not-found' | 'forbidden' | 'unauthorized' | 'server' | 'network' | 'unknown'` for Angular `HttpErrorResponse`, `fetch` (`Response`, `TypeError`) and ofetch errors. `hasHttpStatus` is a type guard for one status code; `HttpStatus` holds the common codes.
+`classifyHttpError` returns `'not-found' | 'forbidden' | 'unauthorized' | 'server' | 'network' | 'unknown'` for Angular `HttpErrorResponse`, `fetch` (`Response`, `TypeError`) and ofetch errors. `hasHttpStatus` checks for one status code; `HttpStatus` holds the common codes.
 
 ### `toSlug(value, { maxLength?, fallback?, expandUmlauts? })`
 

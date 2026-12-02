@@ -151,7 +151,7 @@ fuzzySearch('ann', users, { keys: ['firstName', 'email'] }); // objects: search 
 
 ### classifyHttpError
 
-Sorts an HTTP error into `'not-found' | 'forbidden' | 'unauthorized' | 'server' | 'network' | 'unknown'`. It only looks at the shape of the error, so it works for Angular `HttpErrorResponse` (`status`, `0` means network), `fetch` (`Response`, or the `TypeError` thrown when offline) and ofetch (`statusCode`, `status`, `response.status`), also during SSR. `hasHttpStatus(error, status)` is a type guard for one code, and `HttpStatus` holds the common codes.
+Sorts an HTTP error into `'not-found' | 'forbidden' | 'unauthorized' | 'server' | 'network' | 'unknown'`. It only looks at the shape of the error, so it works for Angular `HttpErrorResponse` (`status`, `0` means network), `fetch` (`Response`, or the `TypeError` thrown when offline) and ofetch (`statusCode`, `status`, `response.status`), also during SSR. `hasHttpStatus(error, status)` checks for one code, and `HttpStatus` holds the common codes.
 
 #### Example
 

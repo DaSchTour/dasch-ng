@@ -33,7 +33,7 @@ function statusOf(error: unknown): number | undefined {
 }
 
 /** Whether `error` carries the given HTTP status (any of the shapes `classifyHttpError` understands). */
-export function hasHttpStatus(error: unknown, status: number): error is object {
+export function hasHttpStatus(error: unknown, status: number): boolean {
   return statusOf(error) === status;
 }
 

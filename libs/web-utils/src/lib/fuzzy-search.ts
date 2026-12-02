@@ -3,12 +3,13 @@ export interface FuzzySearchOptions<T> {
   keys?: ReadonlyArray<keyof T & string>;
 }
 
-/** Lowercases and removes accents, so `Café` and `cafe` compare equal. */
+/** Lowercases and removes accents, so `Café` and `cafe` compare equal (`ß` becomes `ss`). Only strings and numbers are searched. */
 function fold(value: unknown): string {
-  return String(value ?? '')
+  return (typeof value === 'string' || typeof value === 'number' ? String(value) : '')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(/ß/g, 'ss')
     .trim();
 }
 
@@ -22,7 +23,8 @@ function containsWithOneTypo(text: string, query: string): boolean {
     }
     previous = current;
   }
-  return Math.min(...previous) <= 1;
+  // no spread: it overflows the call stack for very long texts
+  return previous.some((distance) => distance <= 1);
 }
 
 /** 0 = exact, 1 = contains, 2 = contains with one typo, `Infinity` = no match. */

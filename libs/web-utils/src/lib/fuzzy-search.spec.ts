@@ -33,9 +33,22 @@ describe('fuzzySearch()', () => {
     expect(fuzzySearch('anna', users, { keys: ['mail'] })).toEqual([users[1]]);
   });
 
-  it('ignores missing and non-string values', () => {
-    const rows = [{ a: undefined, n: 42 }];
+  it('searches strings and numbers, ignoring other values', () => {
+    const rows = [{ a: undefined, n: 42, o: {} }];
     expect(fuzzySearch('42', rows, { keys: ['a', 'n'] })).toEqual(rows);
+    expect(fuzzySearch('object', rows, { keys: ['o'] })).toEqual([]);
+  });
+
+  it('handles decomposed accents and the German sharp s', () => {
+    expect(fuzzySearch('zurich', ['Zu\u0308rich'])).toEqual(['Zu\u0308rich']);
+    expect(fuzzySearch('strasse', ['Straße'])).toEqual(['Straße']);
+    expect(fuzzySearch('STRASSE', ['strasse'])).toEqual(['strasse']);
+  });
+
+  it('treats regex characters literally and copes with very long texts', () => {
+    expect(fuzzySearch('a.cd', ['abxd', 'a.cd'])).toEqual(['a.cd']);
+    expect(fuzzySearch('(', ['a(b'])).toEqual(['a(b']);
+    expect(fuzzySearch('needl', ['x'.repeat(150_000)])).toEqual([]);
   });
 
   it('returns all items for an empty query and nothing for no match', () => {
