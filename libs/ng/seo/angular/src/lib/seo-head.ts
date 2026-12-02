@@ -3,6 +3,9 @@ import { DestroyRef, EnvironmentProviders, Injectable, InjectionToken, inject, m
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
+/** Marks head elements written by {@link SeoHeadSync}: only those are ever removed, tags set by the app stay. */
+const MANAGED_ATTRIBUTE = 'data-seo-head';
+
 /** Route `data` key read by {@link SeoHeadSync}. */
 export const SEO_ROUTE_DATA_KEY = 'seo';
 
@@ -89,10 +92,11 @@ export class SeoHeadSync {
     const head = this.document.head;
     const existing = head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
     if (content === null) {
-      existing?.remove();
+      if (existing?.hasAttribute(MANAGED_ATTRIBUTE)) existing.remove();
       return;
     }
     const meta = existing ?? this.document.createElement('meta');
+    meta.setAttribute(MANAGED_ATTRIBUTE, '');
     meta.setAttribute(attribute, key);
     meta.setAttribute('content', content);
     if (!existing) head.appendChild(meta);
@@ -102,10 +106,11 @@ export class SeoHeadSync {
     const head = this.document.head;
     const existing = head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
     if (href === null) {
-      existing?.remove();
+      if (existing?.hasAttribute(MANAGED_ATTRIBUTE)) existing.remove();
       return;
     }
     const link = existing ?? this.document.createElement('link');
+    link.setAttribute(MANAGED_ATTRIBUTE, '');
     link.setAttribute('rel', rel);
     link.setAttribute('href', href);
     if (!existing) head.appendChild(link);
@@ -116,6 +121,7 @@ export class SeoHeadSync {
     head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
     for (const [hreflang, href] of alternates) {
       const link = this.document.createElement('link');
+      link.setAttribute(MANAGED_ATTRIBUTE, '');
       link.setAttribute('rel', 'alternate');
       link.setAttribute('hreflang', hreflang);
       link.setAttribute('href', href);

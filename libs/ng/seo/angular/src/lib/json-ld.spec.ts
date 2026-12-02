@@ -41,6 +41,8 @@ describe('JsonLd', () => {
   it('removes the script when set to null and tolerates unknown ids', () => {
     service.set('a', { n: 1 });
     service.set('a', null);
+    service.set('b', { n: 2 });
+    service.set('b', undefined);
     service.remove('missing');
     expect(scripts()).toHaveLength(0);
   });

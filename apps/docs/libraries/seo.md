@@ -139,7 +139,7 @@ Per route, set `data.seo`:
 }
 ```
 
-After every navigation the head gets `link rel="canonical"`, `og:url`, `og:locale`, `hreflang` alternates and, with `noindex`, `<meta name="robots" content="noindex">`. Tags are replaced, never duplicated. Only `http` and `https` URLs are written.
+After every navigation the head gets `link rel="canonical"`, `og:url`, `og:locale`, `hreflang` alternates and, with `noindex`, `<meta name="robots" content="noindex">`. Tags are replaced, never duplicated. Only tags the library wrote (marked with `data-seo-head`) are removed again, so a `robots` or `og:locale` tag you set yourself stays. An existing `canonical` or `og:url` tag is taken over and updated. Only `http` and `https` URLs are written.
 
 `SEO_ORIGIN` defaults to `null`. While it is `null`, the URL based tags are left untouched (so a client without an origin does not erase server-rendered ones); `noindex` and `og:locale` still work. In an SSR app derive it from the request with the allow list:
 

@@ -18,9 +18,9 @@ const MANAGED_ATTRIBUTE = 'data-json-ld';
 export class JsonLd {
   private readonly document = inject(DOCUMENT);
 
-  /** Creates or replaces the script with this id. `null` removes it. */
-  set(id: string, data: unknown | null): void {
-    if (data === null) {
+  /** Creates or replaces the script with this id. `null` or `undefined` removes it. */
+  set(id: string, data: unknown): void {
+    if (data === null || data === undefined) {
       this.remove(id);
       return;
     }

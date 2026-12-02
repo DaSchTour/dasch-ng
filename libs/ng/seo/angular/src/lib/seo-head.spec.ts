@@ -80,6 +80,22 @@ describe('SeoHeadSync', () => {
     expect(q('meta[name="robots"]')).toBeNull();
   });
 
+  it('does not remove robots or og:locale tags the app set itself', async () => {
+    const { harness, q, doc } = await setup('https://example.com');
+    for (const [attr, key, content] of [
+      ['name', 'robots', 'noarchive'],
+      ['property', 'og:locale', 'fr_FR'],
+    ]) {
+      const meta = doc.createElement('meta');
+      meta.setAttribute(attr, key);
+      meta.setAttribute('content', content);
+      doc.head.appendChild(meta);
+    }
+    await harness.navigateByUrl('/plain');
+    expect(q('meta[name="robots"]')?.getAttribute('content')).toBe('noarchive');
+    expect(q('meta[property="og:locale"]')?.getAttribute('content')).toBe('fr_FR');
+  });
+
   it('keeps one canonical link across navigations', async () => {
     const { harness, all } = await setup('https://example.com');
     await harness.navigateByUrl('/plain');
