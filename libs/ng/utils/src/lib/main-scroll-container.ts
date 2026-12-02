@@ -55,14 +55,22 @@ class MainViewportScroller extends ViewportScroller {
     const container = this.container.element();
     const target = this.document.getElementById(anchor) ?? (this.document.getElementsByName(anchor)[0] as HTMLElement | undefined);
     if (!target) return;
-    const [left, offsetTop] = this.offset();
+    const [offsetLeft, offsetTop] = this.offset();
+    const rect = target.getBoundingClientRect();
     if (container?.contains(target)) {
-      const top = target.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - offsetTop;
-      container.scrollTo({ ...options, left, top });
+      const box = container.getBoundingClientRect();
+      container.scrollTo({
+        ...options,
+        left: rect.left - box.left + container.scrollLeft - offsetLeft,
+        top: rect.top - box.top + container.scrollTop - offsetTop,
+      });
     } else {
       const win = this.document.defaultView;
-      win?.scrollTo({ ...options, left, top: target.getBoundingClientRect().top + win.scrollY - offsetTop });
+      if (!win) return;
+      win.scrollTo({ ...options, left: rect.left + win.scrollX - offsetLeft, top: rect.top + win.scrollY - offsetTop });
     }
+    // Like Angular's own scroller: keyboard focus follows the jump.
+    target.focus({ preventScroll: true });
   }
 
   setHistoryScrollRestoration(scrollRestoration: 'auto' | 'manual'): void {
