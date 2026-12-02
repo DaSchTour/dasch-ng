@@ -70,8 +70,9 @@ export function persistedSignal<T>(key: string, defaultValue: T, options: Persis
     const onStorage = (event: StorageEvent) => {
       if (event.storageArea === store && (event.key === key || event.key === null)) set(read(event.newValue));
     };
+    const destroyRef = inject(DestroyRef); // throws outside an injection context, before any listener exists
     globalThis.addEventListener('storage', onStorage);
-    inject(DestroyRef).onDestroy(() => globalThis.removeEventListener('storage', onStorage));
+    destroyRef.onDestroy(() => globalThis.removeEventListener('storage', onStorage));
   }
 
   return state;
@@ -91,7 +92,14 @@ export interface RecentItemsOptions {
  */
 export function recentItems<T>(key: string, options: RecentItemsOptions = {}) {
   const { max = 10, storage } = options;
-  const list = persistedSignal<T[]>(key, [], { storage });
+  const list = persistedSignal<T[]>(key, [], {
+    storage,
+    deserialize: (raw) => {
+      const value = JSON.parse(raw);
+      if (!Array.isArray(value)) throw new Error('not a list'); // falls back to []
+      return value;
+    },
+  });
   return {
     /** Entries, newest first. */
     items: list.asReadonly(),

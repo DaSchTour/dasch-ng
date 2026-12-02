@@ -22,7 +22,8 @@ export interface CursorLoadMoreOptions<T> {
  * batch for {@link CursorLoadMore.cursor} and hand the result in through `page` and `loading`.
  *
  * Batches are stored per cursor, so a reloaded or repeated batch replaces itself instead of adding
- * duplicates. Needs an injection context.
+ * duplicates. If a request fails, the collected items are kept; call `reload()` on the resource to retry.
+ * Needs an injection context.
  *
  * @example
  * readonly query = signal('');
@@ -58,7 +59,12 @@ export class CursorLoadMore<T> {
 
     effect(() => {
       const key = resetOn?.();
-      const current = page();
+      let current: CursorPage<T> | undefined;
+      try {
+        current = page();
+      } catch {
+        // resource.value() throws in its error state: keep what is collected, retry with resource.reload()
+      }
       const busy = this.#loading();
       this.#resets();
       untracked(() => {

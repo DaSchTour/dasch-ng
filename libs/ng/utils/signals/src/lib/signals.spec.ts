@@ -75,6 +75,14 @@ describe('recentItems', () => {
     r.clear();
     expect(r.items()).toEqual([]);
   });
+
+  it('ignores stored values that are not a list', () => {
+    localStorage.setItem('r', '{"a":1}');
+    const r = recentItems<string>('r');
+    expect(r.items()).toEqual([]);
+    r.add('x');
+    expect(r.items()).toEqual(['x']);
+  });
 });
 
 describe('CursorLoadMore', () => {
@@ -147,6 +155,37 @@ describe('CursorLoadMore', () => {
     paging.reset();
     await settle();
     expect(paging.items()).toEqual([1, 2]);
+  });
+
+  it('keeps collected items when a request fails', async () => {
+    let fail = false;
+    let paging!: CursorLoadMore<number>;
+    let res!: ReturnType<typeof resource<CursorPage<number>, { cursor: string | undefined }>>;
+    TestBed.runInInjectionContext(() => {
+      res = resource({
+        params: () => ({ cursor: paging.cursor() }),
+        loader: async ({ params }) => {
+          if (fail && params.cursor === 'c2') throw new Error('boom');
+          return pages[params.cursor ?? 'first'];
+        },
+      });
+      paging = new CursorLoadMore<number>({ page: () => res.value(), loading: () => res.isLoading() });
+    });
+    const settle = async () => {
+      TestBed.tick();
+      await new Promise((r) => setTimeout(r));
+      TestBed.tick();
+    };
+    await settle();
+    fail = true;
+    paging.loadMore();
+    await settle();
+    expect(res.error()).toBeDefined();
+    expect(paging.items()).toEqual([1, 2]);
+    fail = false;
+    res.reload();
+    await settle();
+    expect(paging.items()).toEqual([1, 2, 3, 4]);
   });
 
   it('does not load more while loading', async () => {

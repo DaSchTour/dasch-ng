@@ -61,7 +61,7 @@ export class UsersComponent {
 }
 ```
 
-A batch has the shape `{ items, nextCursor }`; `nextCursor` is `null` or missing on the last batch.
+A batch has the shape `{ items, nextCursor }`; `nextCursor` is `null` or missing on the last batch. If a request fails, the collected items stay; call `reload()` on the resource to retry.
 
 | Member          | Description                                                       |
 | --------------- | ----------------------------------------------------------------- |
