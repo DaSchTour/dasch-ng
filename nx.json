@@ -147,7 +147,8 @@
       "validators",
       "web-utils",
       "decorators",
-      "postcss-custom-container"
+      "postcss-custom-container",
+      "build-tools"
     ],
     "projectsRelationship": "independent",
     "version": {
@@ -183,7 +184,7 @@
         "testMode": "watch",
         "testTargetName": "test"
       },
-      "include": ["libs/decorators/**/*", "libs/postcss-custom-container/**/*", "libs/rxjs/operators/**/*", "libs/web-utils/**/*"]
+      "include": ["libs/decorators/**/*", "libs/postcss-custom-container/**/*", "libs/rxjs/operators/**/*", "libs/web-utils/**/*", "libs/build-tools/**/*"]
     },
     {
       "plugin": "@nx/js/typescript",
