@@ -33,7 +33,14 @@ export default [
     // The primary entry point must stay usable without Angular (plain Node, edge workers).
     files: ['src/**/*.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['@angular/*'] }],
+      'no-restricted-imports': ['error', { patterns: ['@angular/*', 'h3', '@analogjs/*'] }],
+    },
+  },
+  {
+    // The h3 entry point runs in Nitro, without Angular.
+    files: ['h3/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['@angular/*', '@analogjs/*'] }],
     },
   },
   {

@@ -4,5 +4,5 @@
     "outDir": "../../../dist/out-tsc",
     "types": ["vitest/globals"]
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "angular/src/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "angular/src/**/*.ts", "h3/src/**/*.ts", "analog/src/**/*.ts"]
 }
