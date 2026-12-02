@@ -166,8 +166,11 @@ function normalize(pathname: string): string {
 export function notFoundHandler(options: NotFoundHandlerOptions = {}): EventHandler {
   const kinds = options.paths ?? ['well-known', 'markdown'];
   return defineEventHandler((event) => {
-    const path = normalize(splitPath(event).pathname);
-    const hit = (kinds.includes('well-known') && path.startsWith('/.well-known/')) || (kinds.includes('markdown') && path.endsWith('.md'));
+    const { pathname } = splitPath(event);
+    const path = normalize(pathname);
+    // The raw path counts too: `/.well-known/%2e%2e/x` reaches a `.well-known` catch-all route, which must not answer an empty 204.
+    const wellKnown = path.startsWith('/.well-known/') || pathname.toLowerCase().startsWith('/.well-known/');
+    const hit = (kinds.includes('well-known') && wellKnown) || (kinds.includes('markdown') && path.endsWith('.md'));
     if (!hit) return;
     setResponseStatus(event, 404);
     setResponseHeader(event, 'Content-Type', 'text/plain; charset=utf-8');

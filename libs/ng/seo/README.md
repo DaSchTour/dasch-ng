@@ -82,6 +82,7 @@ import { sitemapHandler } from '@dasch-ng/seo/h3';
 export default sitemapHandler({ siteUrl: 'https://example.com' }, ({ origin }) => [{ loc: `${origin}/` }]);
 
 // src/server/plugins/markdown.ts: Markdown for `Accept: text/markdown`, with a converter of your choice
+import { defineNitroPlugin } from 'nitropack/runtime';
 import { markdownNegotiation } from '@dasch-ng/seo/h3';
 export default defineNitroPlugin(markdownNegotiation({ convert: (html) => turndown.turndown(html), origin: 'https://example.com' }));
 

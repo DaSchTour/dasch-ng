@@ -152,6 +152,15 @@ describe('notFoundHandler', () => {
     expect((await wellKnownOnly('/.well-known/x')).status).toBe(404);
   });
 
+  it('answers 404 when the raw path starts in .well-known but normalizes elsewhere (a catch-all route has no next handler)', async () => {
+    const event = new H3Event(
+      { url: '/.well-known/%2e%2e/about', method: 'GET', headers: {} } as unknown as H3Event['node']['req'],
+      { statusCode: 200, setHeader: () => undefined } as unknown as H3Event['node']['res'],
+    );
+    expect(await notFoundHandler({ paths: ['well-known'] })(event)).toBe('Not Found');
+    expect(event.node.res.statusCode).toBe(404);
+  });
+
   it('does not let a request path replace a specific route', async () => {
     const route = defineEventHandler((event) => (event.path === '/.well-known/known' ? 'known' : undefined));
     const res = await serve([route, notFoundHandler()])('/.well-known/known');

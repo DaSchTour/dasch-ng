@@ -33,6 +33,7 @@ export interface NitroAppLike {
  *
  * @example
  * // src/server/plugins/markdown.ts
+ * import { defineNitroPlugin } from 'nitropack/runtime';
  * import TurndownService from 'turndown';
  * const turndown = new TurndownService();
  * export default defineNitroPlugin(markdownNegotiation({ convert: (html) => turndown.turndown(html), origin: 'https://example.com' }));

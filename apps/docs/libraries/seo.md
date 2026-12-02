@@ -341,7 +341,7 @@ buildSecurityHeaders({
 // { 'Content-Security-Policy-Report-Only': "...", 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': ..., 'Strict-Transport-Security': ... }
 ```
 
-The defaults are restrictive (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'self'`). Add what your app loads through `extraSources`. Sources and directive names that contain `;`, `,`, whitespace or control characters (including line breaks) are rejected with an error, so configuration or user input cannot add directives or headers.
+The defaults are restrictive (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'self'`). Add what your app loads through `extraSources`. Inline scripts are blocked unless they carry a nonce, and Angular SSR writes inline scripts (event replay, state), so give them a nonce with `CSP_NONCE` and `'nonce-...'` in `script-src`. Sources and directive names that contain `;`, `,`, whitespace or control characters (including line breaks) are rejected with an error, so configuration or user input cannot add directives or headers.
 
 ## Accept header
 
@@ -517,6 +517,7 @@ export default notFoundHandler({ paths: ['markdown'] });
 
 ```typescript
 // src/server/plugins/markdown.ts
+import { defineNitroPlugin } from 'nitropack/runtime';
 import TurndownService from 'turndown';
 import { markdownNegotiation } from '@dasch-ng/seo/h3';
 
