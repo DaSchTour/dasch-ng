@@ -70,8 +70,13 @@ describe('checkI18n', () => {
   });
 
   it('rejects unsupported formats and unreadable files', () => {
-    const source = file('m.json', '{}');
+    const source = file('m.json', '{"translations":{"a":"A"}}');
     expect(() => checkI18n({ source, targets: { de: file('de.xmb', '') } })).toThrow(/Unsupported/);
     expect(() => checkI18n({ source, targets: { de: join(dir, 'nope.json') } })).toThrow();
+  });
+
+  it('throws when the source holds no messages, e.g. XLIFF 2.0', () => {
+    const source = file('m.xlf', '<xliff version="2.0"><file id="f"><unit id="a"><segment><source>A</source></segment></unit></file></xliff>');
+    expect(() => checkI18n({ source, targets: { de: source } })).toThrow(/No messages found/);
   });
 });

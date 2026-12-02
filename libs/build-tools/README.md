@@ -6,7 +6,7 @@ Node-only build and CI helpers: a Vite plugin for build info, an SSR bundle chec
 npm install --save-dev @dasch-ng/build-tools
 ```
 
-`vite` is an optional peer dependency, needed only for the `buildInfo` plugin. Requires Node 20 or newer, ESM only.
+`vite` is an optional peer dependency, needed only for the `buildInfo` plugin. Requires Node 20.12 or newer, ESM only.
 
 ## Build info (Vite plugin)
 

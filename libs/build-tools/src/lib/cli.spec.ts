@@ -34,6 +34,12 @@ describe('runCli', () => {
     expect(lines.at(-1)).toBe('i18n-check: [fr] a: missing (no translation)');
   });
 
+  it('i18n-check returns 2 when --locales lists no locale', () => {
+    writeFileSync(join(dir, 'm.json'), JSON.stringify({ translations: { a: 'A' } }));
+    const args = ['i18n-check', '--source', join(dir, 'm.json'), '--target', join(dir, 'm.{locale}.json'), '--locales', ','];
+    expect(runCli(args, out)).toBe(2);
+  });
+
   it('prints usage and returns 2 for unknown commands or missing options, 0 for --help', () => {
     expect(runCli([], out)).toBe(2);
     expect(runCli(['i18n-check', '--source', 'x'], out)).toBe(2);

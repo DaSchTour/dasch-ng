@@ -50,6 +50,7 @@ export function runCli(argv: string[], out: (line: string) => void = console.log
           .filter(Boolean)
           .map((locale) => [locale, pattern.split('{locale}').join(locale)]),
       );
+      if (Object.keys(targets).length === 0) throw new Error('--locales must list at least one locale.');
       const findings = checkI18n({ source: values.source, targets });
       findings.forEach((f) => out(`i18n-check: [${f.locale}] ${f.id}: ${f.kind} (${f.detail})`));
       if (findings.length === 0) out('i18n-check: ok');

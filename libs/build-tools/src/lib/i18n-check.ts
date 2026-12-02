@@ -63,10 +63,12 @@ function load(path: string, part: 'source' | 'target'): Messages {
  * Supported formats: Angular JSON (`ng extract-i18n --format json`) and XLIFF 1.2 as written by Angular.
  * XLIFF 2.0 and XMB/XTB are not supported.
  *
- * @throws if a file cannot be read or has an unsupported extension.
+ * @throws if a file cannot be read, has an unsupported extension, or the source holds no messages.
  */
 export function checkI18n(options: I18nCheckOptions): I18nFinding[] {
   const source = load(options.source, 'source');
+  // An unsupported layout (e.g. XLIFF 2.0) parses to zero messages and would pass silently.
+  if (source.size === 0) throw new Error(`No messages found in source file ${options.source} (unsupported format?).`);
   const findings: I18nFinding[] = [];
   for (const [locale, path] of Object.entries(options.targets)) {
     const target = load(path, 'target');
