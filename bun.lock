@@ -13,7 +13,6 @@
         "@angular/forms": "22.3.0",
         "@angular/material": "22.3.0",
         "@angular/platform-browser": "22.3.0",
-        "@angular/platform-browser-dynamic": "22.3.0",
         "@angular/router": "22.3.0",
         "@fxts/core": "^2.0.1",
         "@nx/angular": "24.1.0",
@@ -37,7 +36,6 @@
         "@commitlint/config-conventional": "20.5.3",
         "@commitlint/config-nx-scopes": "21.3.0",
         "@eslint/js": "10.0.1",
-        "@ngneat/spectator": "22.1.0",
         "@nx/devkit": "24.1.0",
         "@nx/esbuild": "24.1.0",
         "@nx/eslint": "24.1.0",
@@ -47,6 +45,7 @@
         "@nx/vitest": "24.1.0",
         "@nx/web": "24.1.0",
         "@nx/workspace": "24.1.0",
+        "@openng/spectator": "1.0.2",
         "@schematics/angular": "22.3.0",
         "@swc-node/register": "1.12.1",
         "@swc/core": "1.16.22",
@@ -173,8 +172,6 @@
     "@angular/material": ["@angular/material@22.3.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/cdk": "22.3.0", "@angular/common": "^22.0.0 || ^23.0.0", "@angular/core": "^22.0.0 || ^23.0.0", "@angular/forms": "^22.0.0 || ^23.0.0", "@angular/platform-browser": "^22.0.0 || ^23.0.0", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-ddyRNSJYhTCgCS8bpTGtIAC+mDMp+hTjhag3sZXDa+HdyQsasQ6yFaoYF6KXWwE9StEBxkuPavKok4vwweSNxQ=="],
 
     "@angular/platform-browser": ["@angular/platform-browser@22.3.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/animations": "22.3.0", "@angular/common": "22.3.0", "@angular/core": "22.3.0" }, "optionalPeers": ["@angular/animations"] }, "sha512-cbDtSz7gme4EmAnl+GcWLnAloPQRFHUTm/vUW9EDRR/ahO1xWY8Y4vtB9xtxppPIEcbsrAGQzyApXoKLr/cHDg=="],
-
-    "@angular/platform-browser-dynamic": ["@angular/platform-browser-dynamic@22.3.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": "22.3.0", "@angular/compiler": "22.3.0", "@angular/core": "22.3.0", "@angular/platform-browser": "22.3.0" } }, "sha512-Ri4LpCKmmZE+oIF02+69DoLHiiBmVajXjx/vnVpKEZTKzgovrf9yF4Iu8/HCcCe+kjlmAc6ldKeBihmDMoLBEg=="],
 
     "@angular/router": ["@angular/router@22.3.0", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": "22.3.0", "@angular/core": "22.3.0", "@angular/platform-browser": "22.3.0", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-YrU3YG615f7645Lqrpq6uvtrqIQpbEh9zrzdvMgB9I0oovZbeqE/mQAn+6zQR+yFJQRSbKQkk8UxcVZsVcWJyQ=="],
 
@@ -544,8 +541,6 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@0.2.4", "", { "dependencies": { "@emnapi/core": "^1.1.0", "@emnapi/runtime": "^1.1.0", "@tybys/wasm-util": "^0.9.0" } }, "sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ=="],
 
-    "@ngneat/spectator": ["@ngneat/spectator@22.1.0", "", { "dependencies": { "@testing-library/dom": "^10.4.1", "jquery": "^3.7.1", "tslib": "^2.6.2" }, "peerDependencies": { "@angular/animations": ">= 20.0.0", "@angular/common": ">= 20.0.0", "@angular/router": ">= 20.0.0" } }, "sha512-5UxMxiSp8LeWCdAtMktd2NVPJhbm88nBbNoOlmBty7b4paHAFwEhr7NNSdNlnFH2ZF/iAE5fLqzkUAgCGSGmDA=="],
-
     "@node-rs/xxhash": ["@node-rs/xxhash@1.7.8", "", { "optionalDependencies": { "@node-rs/xxhash-android-arm-eabi": "1.7.8", "@node-rs/xxhash-android-arm64": "1.7.8", "@node-rs/xxhash-darwin-arm64": "1.7.8", "@node-rs/xxhash-darwin-x64": "1.7.8", "@node-rs/xxhash-freebsd-x64": "1.7.8", "@node-rs/xxhash-linux-arm-gnueabihf": "1.7.8", "@node-rs/xxhash-linux-arm64-gnu": "1.7.8", "@node-rs/xxhash-linux-arm64-musl": "1.7.8", "@node-rs/xxhash-linux-x64-gnu": "1.7.8", "@node-rs/xxhash-linux-x64-musl": "1.7.8", "@node-rs/xxhash-win32-arm64-msvc": "1.7.8", "@node-rs/xxhash-win32-ia32-msvc": "1.7.8", "@node-rs/xxhash-win32-x64-msvc": "1.7.8" } }, "sha512-sXiVUI18qaCei5Y5qXty7xfEKrk4Vx89qKNZkG2sGWZG/iTThO3Xmnp5IjQpXCy941IksVDcl41HhvWRuhDLyw=="],
 
     "@node-rs/xxhash-android-arm-eabi": ["@node-rs/xxhash-android-arm-eabi@1.7.8", "", { "os": "android", "cpu": "arm" }, "sha512-dOwbmnDzULc5uRgbIvcrxDa7vGdk51GQVREcY98DdxTBd0lomRg/gqAR9ny/S533cD5QTRSvrK+q8KEJMqoG4w=="],
@@ -619,6 +614,8 @@
     "@nx/web": ["@nx/web@24.1.0", "", { "dependencies": { "@nx/devkit": "24.1.0", "@nx/js": "24.1.0", "detect-port": "^2.1.0", "http-server": "^14.1.0", "picocolors": "^1.1.0", "tslib": "^2.3.0" }, "peerDependencies": { "@nx/cypress": "24.1.0", "@nx/eslint": "24.1.0", "@nx/jest": "24.1.0", "@nx/playwright": "24.1.0", "@nx/vite": "24.1.0", "@nx/webpack": "24.1.0" }, "optionalPeers": ["@nx/cypress", "@nx/eslint", "@nx/jest", "@nx/playwright", "@nx/vite", "@nx/webpack"] }, "sha512-NUXvserxJZ1bWWagR65IpRJrnjcTDNOlvtqQjZyplKWzH/qj+dP4kjHFifQbVlyZ+5mfS8ZYuvPJeCq1MQJD6w=="],
 
     "@nx/workspace": ["@nx/workspace@24.1.0", "", { "dependencies": { "@nx/devkit": "24.1.0", "@zkochan/js-yaml": "0.0.7", "chalk": "^4.1.0", "nx": "24.1.0", "picomatch": "^4.0.7", "semver": "^7.6.3", "tslib": "^2.3.0", "yargs-parser": "21.1.1" } }, "sha512-R2pviTuczkhskBPzp1knHTeaThm5knV9hXaAWNnKJ1fYxfemmZfusRSAVX9dIxxk1Y8SHRKV1m72Uc6DNTyIMw=="],
+
+    "@openng/spectator": ["@openng/spectator@1.0.2", "", { "dependencies": { "@testing-library/dom": "^10.4.1", "jquery": "^3.7.1", "tslib": "^2.6.2" }, "peerDependencies": { "@angular/animations": ">= 22.0.0", "@angular/common": ">= 22.0.0", "@angular/router": ">= 22.0.0" } }, "sha512-mpAuogyQFiJVmbXaYjtgDLDN8Xx8R6DJGoCM8+Y9xM4d8sjSHv+ow5mby7k78jyB5H1XeAGSyKK7/OadUqBz9A=="],
 
     "@oxc-parser/binding-android-arm-eabi": ["@oxc-parser/binding-android-arm-eabi@0.158.0", "", { "os": "android", "cpu": "arm" }, "sha512-eZ4sHtg/u9mzPaRPWXZ7MmJ3tSFYPDCoDrnAJEXBOIQfdAy0TnzlaJx7nq0HZwE8DkYLQg6GqGZlcjaJrnijKg=="],
 

@@ -1,4 +1,4 @@
-import { createDirectiveFactory, SpectatorDirective } from '@ngneat/spectator/vitest';
+import { createDirectiveFactory, SpectatorDirective } from '@openng/spectator/vitest';
 import { GravatarDirective } from './gravatar.directive';
 
 describe('GravatarDirective', () => {

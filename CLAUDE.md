@@ -203,7 +203,7 @@ Check new code against these rules before choosing a library. Dependencies only 
   - `material-right-sheet` runs in headless Chromium (Vitest browser mode via Playwright) because its tests need real layout and focus behaviour
   - `material-right-sheet` also uses `fakeAsync()`: its `src/test-setup.ts` loads `zone.js/plugins/vitest-patch`, and the helper target `test-zone-env` supplies the `zone.js` polyfill (library build targets have none)
 - **Non-Angular projects**: inferred `test` target (`@nx/vitest` plugin) with a `test` block in the project's `vite.config.*`; the root `vitest.config.ts` lists them via `test.projects`
-- Angular component tests may use `@ngneat/spectator/vitest` for cleaner test setup
+- Angular component tests may use `@openng/spectator/vitest` for cleaner test setup
 
 ### Release Process
 

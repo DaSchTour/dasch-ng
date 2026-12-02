@@ -1,4 +1,4 @@
-import { createComponentFactory, Spectator } from '@ngneat/spectator/vitest';
+import { createComponentFactory, Spectator } from '@openng/spectator/vitest';
 import { JsonViewerComponent } from './json-viewer.component';
 
 describe('JsonViewerComponent', () => {
