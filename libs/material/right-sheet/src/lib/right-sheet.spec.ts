@@ -7,6 +7,7 @@ import { ViewportRuler } from '@angular/cdk/scrolling';
 import { Location } from '@angular/common';
 import { SpyLocation } from '@angular/common/testing';
 import {
+  ANIMATION_MODULE_TYPE,
   Component,
   Directive,
   ElementRef,
@@ -21,7 +22,6 @@ import {
 } from '@angular/core';
 import { ComponentFixture, fakeAsync, flush, flushMicrotasks, inject, TestBed, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MAT_RIGHT_SHEET_DEFAULT_OPTIONS, MatRightSheet } from './right-sheet';
 import { MAT_RIGHT_SHEET_DATA, MatRightSheetConfig } from './right-sheet.config';
@@ -256,6 +256,9 @@ export function dispatchTouchEvent(node: Node, type: string, pageX = 0, pageY = 
   return dispatchEvent(node, createTouchEvent(type, pageX, pageY, clientX, clientY));
 }
 
+// Disables the sheet animations without the deprecated @angular/animations package.
+const NOOP_ANIMATIONS = { provide: ANIMATION_MODULE_TYPE, useValue: 'NoopAnimations' };
+
 describe('MatRightSheet', () => {
   let rightSheet: MatRightSheet;
   let overlayContainerElement: HTMLElement;
@@ -267,9 +270,9 @@ describe('MatRightSheet', () => {
 
   beforeEach(fakeAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MatRightSheetModule, NoopAnimationsModule, ComponentWithChildViewContainer],
+      imports: [MatRightSheetModule, ComponentWithChildViewContainer],
       declarations: [ComponentWithTemplateRef, ContentElementDialog, PizzaMsg, TacoMsg, RightSheetWithInjectedData, ShadowDomComponent],
-      providers: [{ provide: Location, useClass: SpyLocation }],
+      providers: [{ provide: Location, useClass: SpyLocation }, NOOP_ANIMATIONS],
     }).compileComponents();
   }));
 
@@ -1011,8 +1014,9 @@ describe('MatRightSheet with parent MatRightSheet', () => {
 
   beforeEach(fakeAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MatRightSheetModule, NoopAnimationsModule],
+      imports: [MatRightSheetModule],
       declarations: [ComponentThatProvidesMatRightSheet],
+      providers: [NOOP_ANIMATIONS],
     }).compileComponents();
   }));
 
@@ -1082,8 +1086,8 @@ describe('MatRightSheet with default options', () => {
     };
 
     TestBed.configureTestingModule({
-      imports: [MatRightSheetModule, NoopAnimationsModule, ComponentWithChildViewContainer],
-      providers: [{ provide: MAT_RIGHT_SHEET_DEFAULT_OPTIONS, useValue: defaultConfig }],
+      imports: [MatRightSheetModule, ComponentWithChildViewContainer],
+      providers: [{ provide: MAT_RIGHT_SHEET_DEFAULT_OPTIONS, useValue: defaultConfig }, NOOP_ANIMATIONS],
     });
 
     TestBed.compileComponents();
