@@ -67,9 +67,13 @@ execute: async () => {
 };
 ```
 
-In the current draft the browser turns the resolved value into JSON and treats a rejected promise as a failed call. So `toolResult` returns its argument unchanged and `toolError` creates an `Error` that you throw. The helpers keep tool code readable and give one place to change if the draft's result format changes. Data must be JSON serializable.
+In the current draft the browser turns the resolved value into JSON and treats a rejected promise as a failed call. The agent only learns that the call was rejected: the error message is at most written to the browser console and is not passed on. If the agent should see the reason (for example "order not found"), resolve with it instead, such as `return { error: 'Order not found' }`. So `toolResult` returns its argument unchanged and `toolError` creates an `Error` that you throw. The helpers keep tool code readable and give one place to change if the draft's result format changes. Data must be JSON serializable.
 
 ## Security
+
+Input from agents is untrusted. The draft does not promise that `inputSchema` is enforced, so check types and ranges in `execute` before using them. Tools that change state should set `annotations.consequentialHint`.
+
+The handler runs outside Angular's own event handling. In a zoneless app, signal updates trigger change detection as usual; with zone.js, wrap UI changes in `NgZone.run` if the view does not update.
 
 Agents read tool descriptions and results as trusted text. Do not put user-written content into descriptions, and mark tools that return such content with `annotations.untrustedContentHint`.
 

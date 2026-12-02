@@ -14,7 +14,9 @@ export function toolResult<T>(data: T): T {
 
 /**
  * Creates the error to report a failed tool call. In the current WebMCP draft a rejected
- * promise marks the call as failed, so throw the returned error from `execute`.
+ * promise marks the call as failed, so throw the returned error from `execute`. The agent
+ * only sees that the call was rejected, not the message; resolve with the reason if it
+ * should be visible.
  *
  * @example
  * execute: async ({ id }) => { throw toolError(`Order ${id} not found`); }
