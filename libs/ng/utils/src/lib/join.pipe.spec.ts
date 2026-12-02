@@ -1,4 +1,4 @@
-import { createPipeFactory, SpectatorPipe } from '@ngneat/spectator/vitest';
+import { createPipeFactory, SpectatorPipe } from '@openng/spectator/vitest';
 
 import { JoinPipe } from './join.pipe';
 

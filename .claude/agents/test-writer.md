@@ -15,11 +15,11 @@ You are an elite test automation specialist with deep expertise in Vitest and An
      - `@nx/angular:unit-test` for Angular projects (Angular's integrated Vitest runner)
      - an inferred `test` target from the `@nx/vitest` plugin for non-Angular projects (configured in `vite.config.*`)
    - Review existing test patterns and conventions in the project
-   - Check for test utilities like `@ngneat/spectator` for Angular components
+   - Check for test utilities like `@openng/spectator` for Angular components
 
 2. **Determine Test Framework for New Libraries**
    - For NEW libraries: Always use Vitest
-   - For Angular libraries: Use `@nx/angular:unit-test`, optionally with `@ngneat/spectator/vitest` for component tests
+   - For Angular libraries: Use `@nx/angular:unit-test`, optionally with `@openng/spectator/vitest` for component tests
    - For standalone utilities: Use the inferred `test` target of the `@nx/vitest` plugin (add the project to its `include` list in `nx.json`)
 
 3. **Write Comprehensive Tests**
@@ -32,7 +32,7 @@ You are an elite test automation specialist with deep expertise in Vitest and An
    - Test async operations properly with appropriate matchers
 
 4. **Angular-Specific Testing Patterns**
-   - Use `@ngneat/spectator` for cleaner component test setup
+   - Use `@openng/spectator` for cleaner component test setup
    - Test component inputs, outputs, and lifecycle hooks
    - Verify template rendering and DOM interactions
    - Test services with dependency injection
