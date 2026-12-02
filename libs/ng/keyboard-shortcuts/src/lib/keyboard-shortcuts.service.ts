@@ -1,4 +1,4 @@
-import { DestroyRef, DOCUMENT, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { DestroyRef, DOCUMENT, ErrorHandler, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { platform, ShortcutKeys } from './platform';
 
@@ -25,7 +25,13 @@ const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditabl
 export class KeyboardShortcuts {
   private readonly document = inject(DOCUMENT);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly errorHandler = inject(ErrorHandler);
   private readonly entries = signal<readonly ShortcutDefinition[]>([]);
+
+  constructor() {
+    // The root injector is destroyed in tests and when an app is torn down: do not leave the listener behind.
+    inject(DestroyRef).onDestroy(() => this.document.removeEventListener('keydown', this.onKeydown));
+  }
 
   /** The registered shortcuts in registration order, for example for a help dialog. */
   readonly shortcuts = this.entries.asReadonly();
@@ -55,12 +61,14 @@ export class KeyboardShortcuts {
       if (!this.entries().includes(entry)) {
         return;
       }
+      forget?.();
       this.entries.update((list) => list.filter((item) => item !== entry));
       if (this.entries().length === 0) {
         this.document.removeEventListener('keydown', this.onKeydown);
       }
     };
-    destroyRef?.onDestroy(unregister);
+    // Unregistering by hand also drops the destroy callback, so a long-lived context does not collect them.
+    const forget = destroyRef?.onDestroy(unregister);
     return unregister;
   }
 
@@ -87,7 +95,14 @@ export class KeyboardShortcuts {
     );
     if (matches.length > 0) {
       event.preventDefault();
-      matches.forEach((entry) => entry.action(event));
+      for (const entry of matches) {
+        try {
+          entry.action(event);
+        } catch (error) {
+          // One failing action must not keep the other matching shortcuts from running.
+          this.errorHandler.handleError(error);
+        }
+      }
     }
   };
 }

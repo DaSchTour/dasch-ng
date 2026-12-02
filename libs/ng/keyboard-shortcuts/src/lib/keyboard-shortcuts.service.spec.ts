@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID } from '@angular/core';
+import { Component, ErrorHandler, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { KeyboardShortcuts } from './keyboard-shortcuts.service';
 import { ShortcutPipe } from './shortcut.pipe';
@@ -174,6 +174,38 @@ describe('KeyboardShortcuts', () => {
     press({ key: 'k' });
     expect(action).toHaveBeenCalledOnce();
     expect(service.shortcuts()).toEqual([]);
+  });
+});
+
+describe('KeyboardShortcuts error handling and teardown', () => {
+  it('runs the remaining shortcuts when one action throws and reports the error', () => {
+    const handleError = vi.fn();
+    TestBed.configureTestingModule({ providers: [{ provide: ErrorHandler, useValue: { handleError } }] });
+    const service = TestBed.inject(KeyboardShortcuts);
+    const failure = new Error('boom');
+    const second = vi.fn();
+    service.register({
+      key: 'k',
+      action: () => {
+        throw failure;
+      },
+    });
+    service.register({ key: 'k', action: second });
+
+    press({ key: 'k' });
+
+    expect(second).toHaveBeenCalledOnce();
+    expect(handleError).toHaveBeenCalledWith(failure);
+  });
+
+  it('removes the document listener when the injector is destroyed', () => {
+    const action = vi.fn();
+    TestBed.inject(KeyboardShortcuts).register({ key: 'k', action });
+
+    TestBed.resetTestingModule();
+    press({ key: 'k' });
+
+    expect(action).not.toHaveBeenCalled();
   });
 });
 
