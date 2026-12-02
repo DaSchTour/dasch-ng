@@ -73,10 +73,9 @@
       }
     },
     "test": {
-      "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": ["{projectRoot}/{options.coverage.reportsDirectory}", "{workspaceRoot}/coverage/libs/build-tools"],
       "options": {
-        "reportsDirectory": "coverage/libs/build-tools"
+        "coverage.reportsDirectory": "../../coverage/libs/build-tools"
       }
     }
   }
