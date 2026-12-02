@@ -13,6 +13,7 @@ npm install @dasch-ng/seo
 - **JSON-LD**: `serializeJsonLd` makes data safe for a `<script>` tag, plus `isoDuration` and `compact`
 - **Sitemaps**: sitemap, sitemap index and `robots.txt` builders (with `Content-Signal` lines) with `hreflang` alternates and video extension
 - **Agent discovery**: `llms.txt`, API catalog, ARD manifest, agent skills index, MCP server card, TDM reservation file, `Link` header and a list of known AI crawlers
+- **Meta text and schema.org**: page titles, meta descriptions and small builders for the common schema.org types
 - **Request origin**: public origin from `Host` and `X-Forwarded-Proto`, only for hosts you allow
 - **Security headers**: Content Security Policy (enforcing or report-only) and companion headers, with header injection checks
 - **Angular**: a `JsonLd` service and a head service for canonical URL, `hreflang`, `og:url`, `og:locale` and `noindex`
@@ -244,6 +245,71 @@ A crawler with its own `robots.txt` group ignores the `*` group completely, so r
 | `buildTdmRep(rules)`                                                      | `/.well-known/tdmrep.json`                              |
 | `AI_TRAINING_CRAWLERS`, `AI_SEARCH_CRAWLERS`, `AI_USER_CRAWLERS`          | Known AI crawler tokens by purpose                      |
 | `aiCrawlerRules(options)`                                                 | `robots.txt` groups that allow or block those crawlers  |
+
+## Meta text and schema.org
+
+### Titles and descriptions
+
+**Why**: search results cut long titles and descriptions at a fixed length, and a cut in the middle of a word or an emoji looks broken. **When to use**: you build `<title>` and meta description from CMS text.
+
+```typescript
+import { pageTitle, toMetaDescription } from '@dasch-ng/seo';
+
+pageTitle('Pricing', 'Example'); // 'Pricing | Example'
+pageTitle('A very long page title that fills the line', 'Example'); // the title alone when the result is over 60 characters
+
+toMetaDescription(article.text); // max 160 characters, cut at a word, ends with "…", or null for empty text
+```
+
+`pageTitle(title, brand, { separator, max })` appends the brand only while the result fits `max` (default 60). `toMetaDescription(text, max = 160)` collapses whitespace and counts characters as code points. It cuts with `Intl.Segmenter`, so emoji, combined characters and text without spaces are never split in the middle. It returns `null` for empty text so you can leave the tag out.
+
+### schema.org builders
+
+**Why**: hand-written JSON-LD easily ends up with empty fields, wrong dates or unchecked URLs. **When to use**: you add structured data to pages. Skip it if you only need a single static snippet.
+
+Small typed functions that return plain objects and write only the fields you pass. They have no `@context`: `jsonLdGraph` adds it once. Nodes link to each other with `@id`.
+
+```typescript
+import { article, breadcrumbList, jsonLdGraph, organization, serializeJsonLd, webPage, webSite } from '@dasch-ng/seo';
+
+const org = { '@id': 'https://example.com/#organization' };
+const site = { '@id': 'https://example.com/#website' };
+
+const json = serializeJsonLd(
+  jsonLdGraph(
+    organization({ id: org['@id'], name: 'Example', url: 'https://example.com', logo: 'https://example.com/logo.png' }),
+    webSite({ id: site['@id'], name: 'Example', url: 'https://example.com', publisher: org }),
+    webPage({ url: 'https://example.com/blog/post', name: 'Post', isPartOf: site }),
+    breadcrumbList([
+      { name: 'Home', url: 'https://example.com' },
+      { name: 'Blog', url: 'https://example.com/blog' },
+    ]),
+    article({
+      headline: 'Post',
+      url: 'https://example.com/blog/post',
+      type: 'BlogPosting',
+      datePublished: new Date(),
+      author: { name: 'Ann' },
+      publisher: org,
+    }),
+  ),
+);
+```
+
+| Function                         | Writes                                                            |
+| -------------------------------- | ----------------------------------------------------------------- |
+| `organization(input)`            | `Organization`: name, url, logo, description, `sameAs`            |
+| `webSite(input)`                 | `WebSite` with optional `publisher`                               |
+| `webPage(input)`                 | `WebPage` with `isPartOf`, `breadcrumb`, dates, main image        |
+| `breadcrumbList(items)`          | `BreadcrumbList` with positions from 1                            |
+| `faqPage(questions)`             | `FAQPage` with `Question` and `Answer`                            |
+| `article(input)`                 | `Article`, `BlogPosting` or `NewsArticle` with authors and images |
+| `videoObject(input)`             | `VideoObject`, duration from milliseconds                         |
+| `offer(input)`                   | `Offer` with price, currency and availability                     |
+| `jsonLdGraph(...nodes)`          | `@context` and `@graph`                                           |
+| `pageTitle`, `toMetaDescription` | Text for `<title>` and `<meta name="description">`                |
+
+URL fields must be absolute `http` or `https`, dates may be `Date` objects, and all text is checked for control characters. Bad input throws a `TypeError`.
 
 ## Request origin
 

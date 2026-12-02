@@ -12,4 +12,6 @@ export * from './lib/ard-manifest';
 export * from './lib/link-header';
 export * from './lib/llms-txt';
 export * from './lib/mcp-server-card';
+export * from './lib/meta-text';
+export * from './lib/schema-org';
 export * from './lib/tdm-rep';

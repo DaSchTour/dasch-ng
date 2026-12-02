@@ -46,6 +46,21 @@ const robots = buildRobotsTxt({ rules: [{ userAgent: '*', allow: ['/'] }, ...aiC
 
 Also: `buildLinkHeader`, `buildArdManifest`, `buildAiCatalog`, `buildAgentSkillsIndex` with `sha256Digest`, `buildMcpServerCard`. See the documentation for all of them.
 
+## Meta text and schema.org
+
+```typescript
+import { jsonLdGraph, organization, pageTitle, serializeJsonLd, toMetaDescription, webSite } from '@dasch-ng/seo';
+
+pageTitle('Pricing', 'Example'); // 'Pricing | Example' (title alone if over 60 characters)
+toMetaDescription(text); // up to 160 characters, cut at a word, or null for empty text
+
+const json = serializeJsonLd(
+  jsonLdGraph(organization({ name: 'Example', url: 'https://example.com' }), webSite({ name: 'Example', url: 'https://example.com' })),
+);
+```
+
+Also: `webPage`, `breadcrumbList`, `faqPage`, `article`, `videoObject`, `offer`.
+
 ## Angular usage
 
 ```typescript
