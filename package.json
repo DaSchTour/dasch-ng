@@ -83,7 +83,7 @@
     "material-icons": "1.13.14",
     "ng-packagr": "22.3.0",
     "nx": "24.1.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "postcss": "8.5.34",
     "prettier": "3.10.1",
     "typedoc": "0.28.20",
