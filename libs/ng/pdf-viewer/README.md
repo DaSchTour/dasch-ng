@@ -1,6 +1,6 @@
 # @dasch-ng/pdf-viewer
 
-Angular standalone component for rendering PDF documents with [pdf.js](https://mozilla.github.io/pdf.js/). Drop-in replacement for [`ng2-pdf-viewer`](https://github.com/VadimDez/ng2-pdf-viewer) updated for Angular 21+, the signals API, zoneless change detection, and `pdfjs-dist` 5.
+Angular standalone component for rendering PDF documents with [pdf.js](https://mozilla.github.io/pdf.js/). Drop-in replacement for [`ng2-pdf-viewer`](https://github.com/VadimDez/ng2-pdf-viewer) updated for Angular 21+, the signals API, zoneless change detection, and `pdfjs-dist` 6.
 
 📚 **Full documentation:** [dasch.ng/libraries/pdf-viewer](https://dasch.ng/libraries/pdf-viewer)
 🎮 **Live demo:** [dasch.ng/demos/pdf-viewer/](https://dasch.ng/demos/pdf-viewer/)
@@ -30,19 +30,56 @@ export class PdfComponent {}
 
 ## Migration from `ng2-pdf-viewer`
 
-Only the package name changes. Template API (selector, attributes, events) is preserved:
+Templates keep working: the selector `pdf-viewer` and all input and output names (`[src]`, `[render-text]`, `(after-load-complete)`, `(pageChange)`, ...) are unchanged. Change the import:
 
 ```diff
 - import { PdfViewerComponent } from 'ng2-pdf-viewer';
 + import { PdfViewerComponent } from '@dasch-ng/pdf-viewer';
 ```
 
-If you are migrating from the v10 `PdfViewerModule`, switch to the standalone `PdfViewerComponent`:
+Outside of templates, check these points when coming from `ng2-pdf-viewer` 10.x:
+
+Coming from `ng2-pdf-viewer` 11.0.0, which already has the standalone component and signal inputs, only [pdf.js version and worker](#pdf-js-version-and-worker) applies.
+
+### No `PdfViewerModule`
+
+The component is standalone only. Replace the module with the component in `imports`:
 
 ```diff
 - import { PdfViewerModule } from 'ng2-pdf-viewer';
 + import { PdfViewerComponent } from '@dasch-ng/pdf-viewer';
+
+  @Component({
+-   imports: [PdfViewerModule],
++   imports: [PdfViewerComponent],
+  })
 ```
+
+### Inputs are signals, outputs are `OutputEmitterRef`
+
+This only matters if you access the component instance in code, for example through `viewChild(PdfViewerComponent)`:
+
+- Read inputs by calling them: `viewer.zoom()`, `viewer.page()`, `viewer.src()`.
+- Inputs can no longer be assigned (`viewer.zoom = 2` does not compile). Set them through the template binding.
+- Outputs have `subscribe()`, but no `pipe()`. Use `outputToObservable()` from `@angular/core/rxjs-interop` if you need an Observable.
+- `pdfViewerContainer` is a signal as well, and the constructor takes no arguments (relevant for subclasses).
+
+`pdfViewer`, `pdfLinkService`, `pdfFindController`, `eventBus`, `updateSize()` and `clear()` are unchanged.
+
+### Peer dependencies
+
+`@angular/core` `^21.0.0 || ^22.0.0` and `rxjs` `^7.0.0`.
+
+### pdf.js version and worker
+
+`ng2-pdf-viewer` 10.4.0 uses `pdfjs-dist` 4.8.69. This library pins a newer, exact `pdfjs-dist` version (see `dependencies` in its `package.json`).
+
+- A self-hosted worker must be the file from that exact version. Replace an old `pdf.worker.min.mjs` in your assets.
+- A version-keyed override such as `window['pdfWorkerSrc4.8.69']` no longer matches. Rename the key to the new version or use plain `window.pdfWorkerSrc`.
+- If your app declares its own `pdfjs-dist` in a different version, two copies end up in `node_modules`. Align the version, or remove your own entry and let this library bring it in.
+- Code that works with pdf.js objects directly (`PDFDocumentProxy`, `pdfViewer`, `eventBus`) runs against the newer pdf.js API. Check it against the pdf.js release notes.
+
+See [Worker location](#worker-location) below.
 
 ## Worker location
 
