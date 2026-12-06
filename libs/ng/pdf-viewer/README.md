@@ -39,7 +39,7 @@ Templates keep working: the selector `pdf-viewer` and all input and output names
 
 Outside of templates, check these points when coming from `ng2-pdf-viewer` 10.x:
 
-Coming from `ng2-pdf-viewer` 11.0.0, which already has the standalone component and signal inputs, only [pdf.js version and worker](#pdf-js-version-and-worker) applies.
+Coming from `ng2-pdf-viewer` 11.0.0, which already has the standalone component and signal inputs, only [pdf.js version and worker](#pdfjs-version-and-worker) applies.
 
 ### No `PdfViewerModule`
 
