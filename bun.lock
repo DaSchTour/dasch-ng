@@ -37,7 +37,7 @@
         "@commitlint/config-conventional": "20.5.3",
         "@commitlint/config-nx-scopes": "21.3.0",
         "@eslint/js": "10.0.1",
-        "@fontsource/lato": "5.3.0",
+        "@fontsource/lato": "5.3.1",
         "@ngneat/spectator": "22.1.0",
         "@nx/devkit": "24.1.1",
         "@nx/esbuild": "24.1.1",
@@ -380,7 +380,7 @@
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 
-    "@fontsource/lato": ["@fontsource/lato@5.3.0", "", {}, "sha512-0WhF/4rhrw+ErIyneKvhHn2YAl+xf8GDtllgOgOzDmeaSlLQtjpChXaQOpWhG2BchQW0WJy2zLV12Hdg0ndOMw=="],
+    "@fontsource/lato": ["@fontsource/lato@5.3.1", "", {}, "sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg=="],
 
     "@fxts/core": ["@fxts/core@2.0.1", "", { "dependencies": { "tslib": "^2.6.0" } }, "sha512-VSfrLah3wvI2BNs/ToYlrsCbYteJTLbmvT+LZTaBVJ3CUaobAWLLdnvMzBwnZ/BCvRq8M3UzAsRce+Pi61HuPQ=="],
 
