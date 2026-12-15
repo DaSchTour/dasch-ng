@@ -34,7 +34,8 @@
       "@dasch-ng/route-signals": ["libs/ng/route-signals/src/index.ts"],
       "@dasch-ng/unsaved-changes": ["libs/ng/unsaved-changes/src/index.ts"],
       "@dasch-ng/web-utils": ["libs/web-utils/src/index.ts"],
-      "@dasch-ng/postcss-custom-container": ["libs/postcss-custom-container/src/index.ts"]
+      "@dasch-ng/postcss-custom-container": ["libs/postcss-custom-container/src/index.ts"],
+      "@dasch-ng/build-tools": ["libs/build-tools/src/index.ts"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,
