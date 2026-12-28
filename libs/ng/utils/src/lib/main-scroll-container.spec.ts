@@ -44,14 +44,18 @@ describe('provideMainViewportScroller', () => {
 
   it('scrolls to an anchor inside the container, honouring the offset', () => {
     const { main, scroller } = setup();
-    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ top: 10 } as DOMRect);
-    vi.spyOn(main.querySelector('#inner') as HTMLElement, 'getBoundingClientRect').mockReturnValue({ top: 110 } as DOMRect);
+    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ left: 5, top: 10 } as DOMRect);
+    const inner = main.querySelector('#inner') as HTMLElement;
+    inner.tabIndex = -1;
+    vi.spyOn(inner, 'getBoundingClientRect').mockReturnValue({ left: 305, top: 110 } as DOMRect);
+    main.scrollLeft = 100;
     main.scrollTop = 50;
-    scroller.setOffset([0, 20]);
+    scroller.setOffset([20, 20]);
 
     scroller.scrollToAnchor('inner');
 
-    expect(main.scrollTo).toHaveBeenCalledWith({ left: 0, top: 130 });
+    expect(main.scrollTo).toHaveBeenCalledWith({ left: 380, top: 130 });
+    expect(document.activeElement).toBe(inner);
   });
 
   it('finds anchors outside the container in the window', () => {
@@ -99,8 +103,8 @@ describe('provideMainViewportScroller', () => {
     const named = document.createElement('a');
     named.setAttribute('name', 'by-name');
     fixture.nativeElement.appendChild(named);
-    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ top: 0 } as DOMRect);
-    vi.spyOn(special, 'getBoundingClientRect').mockReturnValue({ top: 30 } as DOMRect);
+    vi.spyOn(main, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0 } as DOMRect);
+    vi.spyOn(special, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 30 } as DOMRect);
     scroller.setOffset(() => [0, 10]);
 
     scroller.scrollToAnchor('a.b:c');

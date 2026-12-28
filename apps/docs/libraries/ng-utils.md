@@ -156,7 +156,7 @@ bootstrapApplication(App, {
 inject(Logger).warn('Quota almost used', { used: 95 });
 ```
 
-`captureException(error)` is never filtered by level. A sink that throws is ignored, so a broken tracker cannot break the app.
+`captureException(error)` is never filtered by level. If no sink implements `captureException`, the error is printed with `console.error` in production too, so replacing Angular's `ErrorHandler` never hides errors. Set `console: false` to turn that off. A sink that throws is ignored, so a broken tracker cannot break the app.
 
 ### Test IDs
 
