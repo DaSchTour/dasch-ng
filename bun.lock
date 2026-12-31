@@ -81,7 +81,7 @@
         "typedoc-plugin-markdown": "4.14.1",
         "typescript": "6.0.3",
         "typescript-eslint": "8.77.0",
-        "verdaccio": "6.11.5",
+        "verdaccio": "6.11.6",
         "vite": "8.4.6",
         "vite-plugin-dts": "5.1.2",
         "vitepress": "1.6.4",
@@ -954,7 +954,7 @@
 
     "@ungap/structured-clone": ["@ungap/structured-clone@1.4.0", "", {}, "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ=="],
 
-    "@verdaccio/auth": ["@verdaccio/auth@8.1.10", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/loaders": "8.1.10", "@verdaccio/signature": "8.1.10", "debug": "4.4.3", "lodash": "4.18.1", "verdaccio-htpasswd": "13.1.10" } }, "sha512-YuAV0+BsBxnQa9LySkuMZ1oxC5/nsGhlcKEQtnoqxuKaFUHojePwIRC7m4Yu80YmjdE8t2eL7QfrRZhib4QKVw=="],
+    "@verdaccio/auth": ["@verdaccio/auth@8.1.11", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/loaders": "8.1.10", "@verdaccio/signature": "8.1.11", "debug": "4.4.3", "lodash": "4.18.1", "verdaccio-htpasswd": "13.1.10" } }, "sha512-I5Sp/z8hy9sIpFap6vPz3eofCryqd33MPcrxPgH5h7AvApFOVeb6eQXVnhQyVbMYZSsPoTVaHn4mvz6z/aXB5A=="],
 
     "@verdaccio/config": ["@verdaccio/config@8.4.3", "", { "dependencies": { "@verdaccio/core": "8.4.3", "debug": "4.4.3", "js-yaml": "5.5.0", "lodash": "4.18.1" } }, "sha512-C4tZmM24A4E+rYe9/L9IpxLJNUtKIoK/kC18wQyU2YqboYD6VqR9HM5P0kfbm80m2qCxJMjSHkc/CMHyUBkiUQ=="],
 
@@ -974,21 +974,21 @@
 
     "@verdaccio/logger-prettify": ["@verdaccio/logger-prettify@8.1.2", "", { "dependencies": { "colorette": "2.0.20", "dayjs": "1.11.23", "lodash": "4.18.1", "on-exit-leak-free": "2.1.2", "pino-abstract-transport": "1.2.0", "sonic-boom": "3.8.1" } }, "sha512-AfZuiIzimgWlZpFkrI9vwXjn8gPCRn6Kox5OuwQxXqaTI9qlr4PtyQefUELbmyTlfJdKkqJAuut0jxucvt83jg=="],
 
-    "@verdaccio/middleware": ["@verdaccio/middleware@8.2.4", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/url": "13.1.10", "debug": "4.4.3", "express": "4.22.3", "express-rate-limit": "5.5.1", "lodash": "4.18.1", "lru-cache": "7.18.3" } }, "sha512-LzxBRXcA6b++r0G6P7f0qqmghPXLJQFPmR2y+S6A8svLWpBvn0jtktayMrUOGUzMeRLb2d3Wskf95/LpFv3PyA=="],
+    "@verdaccio/middleware": ["@verdaccio/middleware@8.2.5", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/url": "13.1.11", "debug": "4.4.3", "express": "4.22.3", "express-rate-limit": "5.5.1", "lodash": "4.18.1", "lru-cache": "7.18.3" } }, "sha512-K9zvUKiU/zRtKe+5BpPxMz0MWMs9owSB3YF3UHnrswDSj14nhDFYQKR+MvxH3y2aqSyxQlquW8JI6KMLNp/MDQ=="],
 
     "@verdaccio/package-filter": ["@verdaccio/package-filter@13.3.2", "", { "dependencies": { "@verdaccio/core": "8.4.3", "debug": "4.4.3", "minimatch": "11.0.10", "semver": "7.8.6" } }, "sha512-J+D57OJ/mwf2cp1xMSDQdxVg98jIlH7wukxNjTeH42zGP3xR39xwJDkcJ5YlB3rGb87WBV5LIl2IlLoZU1jP3A=="],
 
     "@verdaccio/search-indexer": ["@verdaccio/search-indexer@8.1.1", "", { "dependencies": { "debug": "4.4.3", "fuse.js": "7.5.0" } }, "sha512-s7qWoiqjspRwKrpuOKF/A/YTF1RabGvwecwI7BnOifLVGzpZCJU1dC5u89RPLzmvrJYMsSbd2p5e7L+O7fKagw=="],
 
-    "@verdaccio/signature": ["@verdaccio/signature@8.1.10", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "debug": "4.4.3", "jsonwebtoken": "9.0.3" } }, "sha512-vnjTAk2h4j/V/TXubFHDHIxNMeD6Vh25sZkgCwENGNukCmO+RX6K1zQKfixgPUeoR0Ua6/lxBOU0xOKlx688qA=="],
+    "@verdaccio/signature": ["@verdaccio/signature@8.1.11", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "debug": "4.4.3", "jsonwebtoken": "9.0.3" } }, "sha512-4GVBeO67HfVM/FfdM2ntfQMq8TTaK+2WTVIPDIEy4ifojYGdPH8UtwS5WLgJcGp1XOGxPOc4GMY1dHzhMAyomg=="],
 
     "@verdaccio/streams": ["@verdaccio/streams@10.3.1", "", {}, "sha512-A1cTtPicMLsGA9ACC42UKZwynqHSOIvm27kSdjwlBsDryFlxtDvDYmIuALgCrgiXpH2d5Cl1GSBIBvDp47UEGQ=="],
 
-    "@verdaccio/tarball": ["@verdaccio/tarball@13.1.10", "", { "dependencies": { "@verdaccio/core": "8.4.3", "@verdaccio/url": "13.1.10", "debug": "4.4.3", "gunzip-maybe": "1.4.2", "tar-stream": "3.2.2" } }, "sha512-ERegzuGeWGE84gpN4a3EQVecM3GKf7OX4WpztGxGQvjM+2AATdMZwz41WRtcK0Fc4+LxFqgZ2qfKY2itlKZwHA=="],
+    "@verdaccio/tarball": ["@verdaccio/tarball@13.1.11", "", { "dependencies": { "@verdaccio/core": "8.4.3", "@verdaccio/url": "13.1.11", "debug": "4.4.3", "gunzip-maybe": "1.4.2", "tar-stream": "3.2.2" } }, "sha512-jLNUVcMWxzCFJQOXRkX9hEvfuXT4NC9WAM2CtH9mb2HCdhBfUAg5AGzRPnqLw411FCYhX4nT1t1yWmgl7QRwzw=="],
 
-    "@verdaccio/ui-theme": ["@verdaccio/ui-theme@9.0.0-next-9.50", "", { "dependencies": { "debug": "4.4.3" } }, "sha512-IuLFPSwitcsA04s1N/iVLs4NPS81o77AgDjZjP/Pqq8uacS0wmq/jYvxaeLn1+4jTJBX39hdCIFrKmiZrzAAcA=="],
+    "@verdaccio/ui-theme": ["@verdaccio/ui-theme@9.0.0-next-9.52", "", { "dependencies": { "debug": "4.4.3" } }, "sha512-8spQLQZ18Y5zcwk/szyvE9zNHRsBpcT1SttJl/OsAswzvrRrCdSsZOmMj/c4kYCsyV3JdJCeiUlrV1B2PA22PQ=="],
 
-    "@verdaccio/url": ["@verdaccio/url@13.1.10", "", { "dependencies": { "@verdaccio/core": "8.4.3", "debug": "4.4.3", "validator": "13.15.35" } }, "sha512-nY50DsVfwB1omQ0h7zQqpRrtf/lf4igbj4+RmzSf3mRjPZV/9dd0uiLUHyqIHiG6q8vm62Oo34N/iP8bvW34hg=="],
+    "@verdaccio/url": ["@verdaccio/url@13.1.11", "", { "dependencies": { "@verdaccio/core": "8.4.3", "debug": "4.4.3", "validator": "13.15.35" } }, "sha512-yw8HFlN3ufTCoZqR6Yu4QswBR1mOYmidObZH7TmazVxmIbcfG0Gish5hO4jMpLvlgYKxD25RFBKOnCksZmy35g=="],
 
     "@vitejs/plugin-basic-ssl": ["@vitejs/plugin-basic-ssl@2.3.0", "", { "peerDependencies": { "vite": "^6.0.0 || ^7.0.0 || ^8.0.0" } }, "sha512-bdyo8rB3NnQbikdMpHaML9Z1OZPBu6fFOBo+OtxsBlvMJtysWskmBcnbIDhUqgC8tcxNv/a+BcV5U+2nQMm1OQ=="],
 
@@ -2406,7 +2406,7 @@
 
     "vary": ["vary@1.1.2", "", {}, "sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg=="],
 
-    "verdaccio": ["verdaccio@6.11.5", "", { "dependencies": { "@cypress/request": "4.0.1", "@verdaccio/auth": "8.1.10", "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/hooks": "8.1.11", "@verdaccio/loaders": "8.1.10", "@verdaccio/local-storage-legacy": "11.4.10", "@verdaccio/logger": "8.1.10", "@verdaccio/middleware": "8.2.4", "@verdaccio/package-filter": "13.3.2", "@verdaccio/search-indexer": "8.1.1", "@verdaccio/signature": "8.1.10", "@verdaccio/streams": "10.3.1", "@verdaccio/tarball": "13.1.10", "@verdaccio/ui-theme": "9.0.0-next-9.50", "@verdaccio/url": "13.1.10", "JSONStream": "1.3.5", "async": "3.2.6", "clipanion": "4.0.0-rc.4", "compression": "1.8.2", "cors": "2.8.6", "debug": "4.4.3", "envinfo": "7.21.0", "express": "4.22.3", "lodash": "4.18.1", "lru-cache": "7.18.3", "mime": "3.0.0", "semver": "7.8.6", "verdaccio-audit": "13.1.11", "verdaccio-htpasswd": "13.1.10" }, "bin": "./bin/verdaccio" }, "sha512-P2uhhWMduaftfsfqsqJdmXjwtodp9d9MVHw4fzzxZdwIkr/a4/G7Ya/RxBooKnwezNHpHQDhq/nYai5cNgGbbw=="],
+    "verdaccio": ["verdaccio@6.11.6", "", { "dependencies": { "@cypress/request": "4.0.1", "@verdaccio/auth": "8.1.11", "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "@verdaccio/hooks": "8.1.11", "@verdaccio/loaders": "8.1.10", "@verdaccio/local-storage-legacy": "11.4.10", "@verdaccio/logger": "8.1.10", "@verdaccio/middleware": "8.2.5", "@verdaccio/package-filter": "13.3.2", "@verdaccio/search-indexer": "8.1.1", "@verdaccio/signature": "8.1.11", "@verdaccio/streams": "10.3.1", "@verdaccio/tarball": "13.1.11", "@verdaccio/ui-theme": "9.0.0-next-9.52", "@verdaccio/url": "13.1.11", "JSONStream": "1.3.5", "async": "3.2.6", "clipanion": "4.0.0-rc.4", "compression": "1.8.2", "cors": "2.8.6", "debug": "4.4.3", "envinfo": "7.21.0", "express": "4.22.3", "lodash": "4.18.1", "lru-cache": "7.18.3", "mime": "3.0.0", "semver": "7.8.6", "verdaccio-audit": "13.1.11", "verdaccio-htpasswd": "13.1.10" }, "bin": "./bin/verdaccio" }, "sha512-HmccTqcWalufcAS8LSSe3qmnxD+nqKpZkqNchZk4Aiu5uX9mTjbmi5jifkhOzDkLSkAhV0LZdOvU1pyadyr8+Q=="],
 
     "verdaccio-audit": ["verdaccio-audit@13.1.11", "", { "dependencies": { "@verdaccio/config": "8.4.3", "@verdaccio/core": "8.4.3", "express": "4.22.3", "https-proxy-agent": "5.0.1", "node-fetch": "cjs" } }, "sha512-VP8/FygGBRDL27f8f2/wIkSxzY7oOM0QTsTe17rY1vhKwwIkdYzUlQZSIAOi+gE/IZQPTlB+hV0hbdGfzSoU7w=="],
 
